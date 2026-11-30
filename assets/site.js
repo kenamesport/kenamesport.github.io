@@ -74,3 +74,51 @@ if (isHomePage) {
     }
   }
 }
+
+
+/* Saturdays Football: accessible full-page event gallery overlay. */
+(() => {
+  const overlay = document.getElementById("saturdays-gallery");
+  const opener = document.querySelector('[data-event-open="saturdays-gallery"]');
+  if (!overlay || !opener) return;
+  const closeButtons = overlay.querySelectorAll("[data-event-close]");
+  const track = overlay.querySelector("#saturdays-photo-track");
+  const previous = overlay.querySelector(".gallery-prev");
+  const next = overlay.querySelector(".gallery-next");
+  let returnFocus = null;
+  const close = () => {
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("event-overlay-open");
+    returnFocus?.focus();
+  };
+  const open = () => {
+    returnFocus = document.activeElement;
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("event-overlay-open");
+    overlay.querySelector(".event-overlay-close")?.focus();
+  };
+  opener.addEventListener("click", open);
+  closeButtons.forEach(button => button.addEventListener("click", close));
+  document.addEventListener("keydown", event => {
+    if (!overlay.classList.contains("is-open")) return;
+    if (event.key === "Escape") close();
+    if (event.key === "Tab") {
+      const focusable = [...overlay.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  const scrollGallery = direction => {
+    if (!track) return;
+    const photo = track.querySelector("figure");
+    const distance = photo ? photo.getBoundingClientRect().width + 18 : track.clientWidth * .8;
+    track.scrollBy({ left: direction * distance, behavior: "smooth" });
+  };
+  previous?.addEventListener("click", () => scrollGallery(-1));
+  next?.addEventListener("click", () => scrollGallery(1));
+})();
