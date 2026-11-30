@@ -1924,3 +1924,90 @@ body:not(.home-page) main .vision-copy{
   mix-blend-mode:multiply !important;
   isolation:auto !important;
 }
+
+
+/* Saturdays Football event card and immersive gallery overlay */
+.matchday-event-card{
+  display:block;width:100%;padding:0;border:0;text-align:left;color:inherit;
+  font:inherit;cursor:pointer;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease;
+}
+.matchday-event-card:hover,.matchday-event-card:focus-visible{
+  transform:translateY(-4px);box-shadow:0 16px 34px rgba(25,12,42,.16);
+  outline:2px solid var(--gold);outline-offset:3px;
+}
+.matchday-event-card .matchday-photo{
+  width:100%;height:290px;border-radius:12px;background-position:center 42%;background-size:cover;
+}
+.matchday-event-card .matchday-photo-one{background-image:url("../STGZ0179.JPG") !important}
+.matchday-event-copy{padding-top:3px}
+.matchday-event-copy h3{margin-bottom:10px}
+.event-card-cta{
+  display:inline-flex;align-items:center;gap:12px;margin-top:12px;padding-bottom:7px;
+  border-bottom:1px solid var(--purple);color:var(--purple);font-size:10px;
+  font-weight:800;letter-spacing:.13em;
+}
+.event-card-cta span{font-size:16px;line-height:1}
+.event-overlay{
+  position:fixed;z-index:100;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:clamp(12px,3vw,36px);visibility:hidden;opacity:0;pointer-events:none;
+  transition:opacity .28s ease,visibility .28s ease;
+}
+.event-overlay.is-open{visibility:visible;opacity:1;pointer-events:auto}
+.event-overlay-backdrop{position:absolute;inset:0;background:rgba(12,8,19,.88);backdrop-filter:blur(7px)}
+.event-overlay-panel{
+  position:relative;z-index:1;width:min(1180px,100%);max-height:min(90svh,980px);
+  overflow-y:auto;padding:clamp(28px,5vw,64px);background:#17131d;color:#fff;
+  box-shadow:0 28px 90px rgba(0,0,0,.4);overscroll-behavior:contain;
+}
+.event-overlay-close{
+  position:absolute;top:18px;right:20px;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);
+  border-radius:50%;background:transparent;color:#fff;font:300 30px/1 Arial,sans-serif;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.event-overlay-close:hover{background:var(--gold);border-color:var(--gold);color:#17131d}
+.event-overlay-heading{max-width:850px;padding-right:40px}
+.event-overlay-heading .eyebrow{color:var(--gold)}
+.event-overlay-heading h2{margin:16px 0 22px;color:#fff;font-size:clamp(42px,7vw,82px)}
+.event-overlay-heading h2 em{color:var(--gold)}
+.event-overlay-intro{
+  max-width:760px;margin:0;color:rgba(255,255,255,.82);
+  font-size:clamp(14px,1.4vw,17px);line-height:1.8;
+}
+.event-gallery-heading{
+  display:flex;justify-content:space-between;gap:20px;margin:52px 0 14px;
+  color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.16em;
+}
+.event-gallery-controls{display:flex;justify-content:flex-end;gap:9px;margin-bottom:13px}
+.gallery-arrow{
+  display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.55);
+  border-radius:50%;background:transparent;color:#fff;font-size:19px;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.gallery-arrow:hover{background:var(--gold);border-color:var(--gold);color:#17131d}
+.event-gallery{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(72%,1fr);gap:18px;
+  overflow-x:auto;padding:2px 2px 16px;scroll-snap-type:x mandatory;
+  scrollbar-width:thin;scrollbar-color:var(--gold) rgba(255,255,255,.15);
+  overscroll-behavior-x:contain;
+}
+.event-gallery figure{height:clamp(250px,42vw,510px);margin:0;overflow:hidden;background:#29232f;scroll-snap-align:start}
+.event-gallery img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.event-gallery-hint{margin:10px 0 0;color:rgba(255,255,255,.55);font-size:9px;font-weight:700;letter-spacing:.15em}
+body.event-overlay-open{overflow:hidden}
+@media(min-width:760px){.event-gallery{grid-auto-columns:minmax(62%,760px)}}
+@media(max-width:680px){
+  .matchday-event-card .matchday-photo{height:230px}
+  .event-overlay{padding:0}
+  .event-overlay-panel{width:100%;height:100%;max-height:100svh;padding:88px 22px 35px}
+  .event-overlay-close{top:18px;right:18px}
+  .event-overlay-heading{padding-right:0}
+  .event-overlay-heading h2{font-size:clamp(40px,12vw,62px)}
+  .event-gallery-heading{margin-top:36px;font-size:9px}
+  .event-gallery{grid-auto-columns:88%;gap:12px}
+  .event-gallery figure{height:clamp(250px,65vw,420px)}
+  .gallery-arrow{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  .event-overlay,.matchday-event-card,.gallery-arrow,.event-overlay-close{transition:none}
+  .event-gallery{scroll-behavior:auto}
+}
