@@ -2011,3 +2011,24 @@ body.event-overlay-open{overflow:hidden}
   .event-overlay,.matchday-event-card,.gallery-arrow,.event-overlay-close{transition:none}
   .event-gallery{scroll-behavior:auto}
 }
+
+
+/* Media page: looping video previews with the established animated yellow perimeter. */
+.media-video-card{
+  position:relative;display:block;min-width:0;aspect-ratio:16/9;overflow:hidden;
+  padding:0;background:#17131d;color:#fff;text-decoration:none;
+}
+.media-video-card video{
+  display:block;width:100%;height:100%;object-fit:cover;background:#17131d;
+}
+.media-video-card .media-video-cta{
+  position:absolute;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:14px 16px;background:linear-gradient(transparent,rgba(15,8,28,.88));
+  color:#fff;font-size:10px;font-weight:800;letter-spacing:.13em;opacity:0;transition:opacity .2s ease;
+}
+.media-video-card .media-video-cta span{font-size:17px;line-height:1;color:var(--gold)}
+.media-video-card:hover .media-video-cta,
+.media-video-card:focus-visible .media-video-cta{opacity:1}
+.media-video-card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(hover:none){.media-video-card .media-video-cta{opacity:1}}
+@media(prefers-reduced-motion:reduce){.media-video-card .media-video-cta{transition:none}}
