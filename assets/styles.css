@@ -2013,13 +2013,24 @@ body.event-overlay-open{overflow:hidden}
 }
 
 
-/* Media page: looping video previews with the established animated yellow perimeter. */
+/* Media page: portrait Instagram Reel previews with the established animated yellow perimeter. */
+.video-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+}
 .media-video-card{
-  position:relative;display:block;min-width:0;aspect-ratio:16/9;overflow:hidden;
+  position:relative;display:block;width:100%;min-width:0;aspect-ratio:9/16;overflow:hidden;
   padding:0;background:#17131d;color:#fff;text-decoration:none;
 }
 .media-video-card video{
-  display:block;width:100%;height:100%;object-fit:cover;background:#17131d;
+  display:block;width:100%;height:100%;object-fit:contain;background:#09070d;
+}
+@media(max-width:680px){
+  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media(max-width:420px){
+  .video-grid{grid-template-columns:1fr;gap:18px}
+  .media-video-card{width:min(100%,340px);justify-self:center}
 }
 .media-video-card .media-video-cta{
   position:absolute;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:space-between;
