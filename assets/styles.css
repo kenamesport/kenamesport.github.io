@@ -664,11 +664,17 @@
 }
 
 
-/* Homepage Media card: use the selected KENAME editorial photograph */
+/* Homepage Media card: straighten the pitch-side image slightly and tighten the crop */
 .ecosystem-grid .image-media{
   background-image:url("../IMG_3277.JPG");
   background-position:center center;
   background-size:cover;
+  transform:rotate(-2deg) scale(1.18);
+  transform-origin:center center;
+}
+.ecosystem-grid .eco-card:hover .image-media,
+.ecosystem-grid .eco-card:focus-visible .image-media{
+  transform:rotate(-2deg) scale(1.23);
 }
 
 
