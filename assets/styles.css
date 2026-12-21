@@ -2049,7 +2049,8 @@ body.event-overlay-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.media-video-card .media-video-cta{transition:none}}
 
 
-/* Content cards: deepen the black gradient on hover, matching KENAME IN THE NEWS. */
+/* OUR FRAMEWORK: deepen the black photo gradient on hover, matching KENAME IN THE NEWS.
+   Scoped only to the four homepage ecosystem cards. */
 .eco-card::after{
   transition:background .28s ease;
 }
@@ -2062,49 +2063,6 @@ body.event-overlay-open{overflow:hidden}
     rgba(10,6,18,.88) 100%
   );
 }
-.content-card{
-  isolation:isolate;
-  overflow:hidden;
-}
-.content-card::after{
-  content:"";
-  position:absolute;
-  z-index:1;
-  inset:0;
-  border-radius:inherit;
-  background:linear-gradient(
-    180deg,
-    rgba(20,12,30,.04) 0%,
-    rgba(20,12,30,.12) 38%,
-    rgba(20,12,30,.86) 100%
-  );
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .28s ease;
-}
-.content-card:hover::after,
-.content-card:focus-within::after{
-  opacity:1;
-}
-.content-card > :not(.matchday-photo){
-  position:relative;
-  z-index:2;
-  transition:color .28s ease;
-}
-.content-card:hover > :not(.matchday-photo),
-.content-card:focus-within > :not(.matchday-photo){
-  color:#fff !important;
-}
-.content-card:hover p,
-.content-card:focus-within p{
-  color:rgba(255,255,255,.86) !important;
-}
-.content-card .matchday-photo{
-  position:relative;
-  z-index:0;
-}
 @media(prefers-reduced-motion:reduce){
-  .eco-card::after,
-  .content-card::after,
-  .content-card > :not(.matchday-photo){transition:none}
+  .eco-card::after{transition:none}
 }
