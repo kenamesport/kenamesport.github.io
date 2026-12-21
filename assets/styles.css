@@ -2073,3 +2073,33 @@ body.event-overlay-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .eco-card::after{transition:none}
 }
+
+/* WHERE WE'VE BEEN: pause the continuous strip on hover, then let only
+   the card under the pointer rise forward without changing its layout size. */
+.been-track:hover .been-track-inner{
+  animation-play-state:paused !important;
+}
+.been-card{
+  transform:scale(1) !important;
+  transform-origin:center center;
+  transition:transform .28s ease !important;
+  will-change:transform;
+}
+.been-card:hover,
+.been-card:focus-visible{
+  z-index:12 !important;
+  transform:scale(1.07) !important;
+}
+.been-card .been-photo{
+  transition:transform .38s ease !important;
+}
+.been-card:hover .been-photo,
+.been-card:focus-visible .been-photo{
+  transform:scale(1.09) !important;
+}
+@media(prefers-reduced-motion:reduce){
+  .been-card,
+  .been-card .been-photo{
+    transition:none !important;
+  }
+}
