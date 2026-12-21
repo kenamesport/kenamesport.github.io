@@ -669,12 +669,12 @@
   background-image:url("../IMG_3277.JPG");
   background-position:center center;
   background-size:cover;
-  transform:rotate(-2deg) scale(1.18);
+  transform:rotate(-4deg) scale(1.18);
   transform-origin:center center;
 }
 .ecosystem-grid .eco-card:hover .image-media,
 .ecosystem-grid .eco-card:focus-visible .image-media{
-  transform:rotate(-2deg) scale(1.23);
+  transform:rotate(-4deg) scale(1.23);
 }
 
 
