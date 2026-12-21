@@ -301,6 +301,7 @@
   background:linear-gradient(0deg,rgba(10,6,18,.88) 0%,rgba(10,6,18,.38) 52%,rgba(10,6,18,.05) 100%);
   pointer-events:none;
 }
+.been-date{position:absolute;top:20px;left:24px;z-index:2;color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .been-copy{
   position:absolute;
   z-index:2;
