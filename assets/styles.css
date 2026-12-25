@@ -2663,3 +2663,48 @@ h6 span,h6 em,h6 strong,
 .site-footer .footer-col a:focus-visible{
   color:#FFF000 !important;
 }
+
+
+/* Parallax monochromatic heading gradient: keep the colour field fixed to
+   the viewport so the lettering moves across it as the page scrolls. */
+:root{
+  --heading-gradient:linear-gradient(135deg,#fff41f 0%,#f960eb 50%,#ff854d 100%);
+}
+h1,h2,h3,h4,h5,h6,
+h1 span,h1 em,h1 strong,
+h2 span,h2 em,h2 strong,
+h3 span,h3 em,h3 strong,
+h4 span,h4 em,h4 strong,
+h5 span,h5 em,h5 strong,
+h6 span,h6 em,h6 strong,
+.event-gallery-heading{
+  background-image:var(--heading-gradient) !important;
+  background-size:100vw 100vh !important;
+  background-position:center center !important;
+  background-attachment:fixed !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  animation:none !important;
+}
+
+/* Retain the explicitly white card-heading treatments. */
+.content-card h1,.content-card h2,.content-card h3,
+.content-card h4,.content-card h5,.content-card h6,
+.content-card h1 span,.content-card h1 em,.content-card h1 strong,
+.content-card h2 span,.content-card h2 em,.content-card h2 strong,
+.content-card h3 span,.content-card h3 em,.content-card h3 strong,
+.content-card h4 span,.content-card h4 em,.content-card h4 strong,
+.content-card h5 span,.content-card h5 em,.content-card h5 strong,
+.content-card h6 span,.content-card h6 em,.content-card h6 strong,
+#destinations .trip-card h3,
+.eco-card-copy h3,
+.news-editorial-card .news-editorial-copy h3,
+.been-copy h3,
+.media-feature-card .news-editorial-copy h3{
+  background:none !important;
+  background-image:none !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
