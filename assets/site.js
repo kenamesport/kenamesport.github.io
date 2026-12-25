@@ -39,7 +39,7 @@ const footer = `
 <div class="footer-col"><h4>OUR FRAMEWORK</h4><a href="${page("matchday.html")}">Matchday</a><a href="${page("travel.html")}">Travel</a><a href="${page("media.html")}">Media</a><a href="${page("consulting.html")}">Consulting</a></div>
 <div class="footer-col"><h4>SHOP</h4><a href="${page("kename-fc.html")}">KENAME FC</a></div>
 
-</div><div class="footer-bottom"><span>© 2026 KENAME Sport LTD Liability Co.</span><span><a href="${page("privacy.html")}">Privacy Policy</a><a href="${page("terms.html")}">Terms</a></span></div></footer>`;
+</div><div class="footer-bottom"><span>© 2026 KENAME Sport LTD Liability Co. All Rights Reserved.</span><span><a href="${page("privacy.html")}">Privacy Policy</a><a href="${page("terms.html")}">Terms</a></span></div></footer>`;
 document.getElementById("site-header")?.insertAdjacentHTML("afterbegin", header);
 document.getElementById("site-footer")?.insertAdjacentHTML("afterbegin", footer);
 const headerEl = document.getElementById("header");
