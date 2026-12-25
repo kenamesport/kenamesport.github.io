@@ -2342,3 +2342,22 @@ body.event-overlay-open{overflow:hidden}
     justify-content:flex-end;
   }
 }
+
+
+/* Keep the social links in their original left-side footer position while
+   the standalone KENAME logo remains aligned on the right. */
+.site-footer .footer-main{position:relative;}
+.site-footer .footer-brand .social-row{
+  position:absolute;
+  left:0;
+  top:88px;
+  justify-content:flex-start;
+  margin:0;
+}
+@media(max-width:560px){
+  .site-footer .footer-brand .social-row{
+    position:static;
+    justify-content:flex-end;
+    margin-top:16px;
+  }
+}
