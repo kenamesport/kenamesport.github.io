@@ -2510,10 +2510,11 @@ h6 span,h6 em,h6 strong,
 }
 
 
-/* Final heading treatment: replace previous heading palettes with a
-   continuous pink-to-yellow gradient that moves with the viewport on scroll. */
+/* Final heading treatment: continuous three-colour gradient.
+   The fixed viewport-sized background stays in place while the headings
+   move through it during page scrolling, creating a visible flowing effect. */
 :root{
-  --heading-gradient:linear-gradient(135deg,#ff66c4 0%,#ffde59 100%);
+  --heading-gradient:linear-gradient(45deg,#c5beeb 0%,#f45ff2 50%,#fff000 100%);
 }
 h1,h2,h3,h4,h5,h6,
 h1 span,h1 em,h1 strong,
