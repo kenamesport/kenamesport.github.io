@@ -2411,3 +2411,28 @@ body.event-overlay-open{overflow:hidden}
   box-shadow:none !important;
   text-shadow:none !important;
 }
+
+
+/* Heading colour trial: use the requested KENAME palette for accent words
+   while preserving the vivid yellow from the logo and existing purple surfaces. */
+:root{
+  --heading-pink:#FB93FF;
+  --heading-light:#FDF1FF;
+  --heading-yellow:#FFF000;
+}
+.hero h1 span,
+h2 em,
+.event-overlay-heading h2 em{
+  color:var(--heading-pink) !important;
+}
+.statement-section h2{
+  color:var(--heading-light) !important;
+}
+.statement-section h2 span,
+.contact-band h2 em,
+.page-hero .eyebrow,
+.trip-card .eyebrow,
+.event-overlay-heading .eyebrow,
+.event-gallery-heading{
+  color:var(--heading-yellow) !important;
+}
