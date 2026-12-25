@@ -2413,26 +2413,24 @@ body.event-overlay-open{overflow:hidden}
 }
 
 
-/* Heading colour trial: use the requested KENAME palette for accent words
-   while preserving the vivid yellow from the logo and existing purple surfaces. */
+/* Continuous KENAME heading gradient: colours flow vertically through the
+   lettering instead of assigning a separate flat colour to each word. */
 :root{
-  --heading-pink:#FB93FF;
-  --heading-light:#FDF1FF;
-  --heading-yellow:#FFF000;
+  --heading-gradient:linear-gradient(180deg,#FB93FF 0%,#FDF1FF 48%,#FFF000 100%);
 }
 .hero h1 span,
 h2 em,
+.statement-section h2,
 .event-overlay-heading h2 em{
-  color:var(--heading-pink) !important;
+  background:var(--heading-gradient) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
 }
-.statement-section h2{
-  color:var(--heading-light) !important;
-}
-.statement-section h2 span,
-.contact-band h2 em,
 .page-hero .eyebrow,
 .trip-card .eyebrow,
 .event-overlay-heading .eyebrow,
 .event-gallery-heading{
-  color:var(--heading-yellow) !important;
+  color:#FFF000 !important;
 }
