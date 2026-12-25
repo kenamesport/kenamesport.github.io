@@ -2361,3 +2361,20 @@ body.event-overlay-open{overflow:hidden}
     margin-top:16px;
   }
 }
+
+
+/* Footer spacing correction: keep social icons below the navigation columns,
+   not alongside or on top of the WHO WE ARE links. */
+@media(min-width:901px){
+  .site-footer .footer-brand .social-row{
+    top:175px;
+    left:0;
+  }
+}
+@media(min-width:561px) and (max-width:900px){
+  .site-footer .footer-brand .social-row{
+    position:static;
+    justify-content:flex-end;
+    margin-top:18px;
+  }
+}
