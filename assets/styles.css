@@ -2454,3 +2454,26 @@ h6 span,h6 em,h6 strong,
   color:transparent !important;
   -webkit-text-fill-color:transparent !important;
 }
+
+/* Updated heading palette with a viewport-fixed diagonal gradient.
+   As the page scrolls, heading text moves through the gradient. */
+:root{
+  --heading-gradient:linear-gradient(135deg,#5817EB 0%,#6B41BF 38%,#F359D2 72%,#FFC2C3 100%);
+}
+h1,h2,h3,h4,h5,h6,
+h1 span,h1 em,h1 strong,
+h2 span,h2 em,h2 strong,
+h3 span,h3 em,h3 strong,
+h4 span,h4 em,h4 strong,
+h5 span,h5 em,h5 strong,
+h6 span,h6 em,h6 strong,
+.event-gallery-heading{
+  background-image:var(--heading-gradient) !important;
+  background-size:100vw 100vh !important;
+  background-position:center center !important;
+  background-attachment:fixed !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+}
