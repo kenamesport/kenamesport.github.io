@@ -2277,3 +2277,68 @@ body.event-overlay-open{overflow:hidden}
 
 /* Ensure every required-field asterisk in the homepage inquiry form is red. */
 .contact-inquiry-form label .required-mark{color:#ff0000 !important;}
+
+
+/* Footer refinement: place the standalone KENAME logo at the far right. */
+.site-footer .footer-main{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(190px,auto) !important;
+  align-items:start;
+}
+.site-footer .footer-brand{
+  grid-column:4 !important;
+  grid-row:1 !important;
+  justify-self:end !important;
+  text-align:right;
+}
+.site-footer .footer-logo-link{
+  display:inline-flex !important;
+  justify-content:flex-end;
+  align-items:center;
+  width:auto;
+}
+.site-footer .footer-brand-logo{
+  display:block;
+  width:clamp(170px,19vw,245px) !important;
+  max-width:100%;
+  max-height:none !important;
+  height:auto;
+  object-fit:contain;
+  object-position:right center;
+  margin:0 !important;
+}
+.site-footer .footer-brand .social-row{
+  justify-content:flex-end;
+  margin-top:20px;
+}
+@media(max-width:900px){
+  .site-footer .footer-main{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  .site-footer .footer-brand{
+    grid-column:2 !important;
+    grid-row:1 / span 2 !important;
+    justify-self:end !important;
+    align-self:start;
+  }
+  .site-footer .footer-brand-logo{
+    width:clamp(150px,26vw,205px) !important;
+  }
+}
+@media(max-width:560px){
+  .site-footer .footer-main{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    row-gap:30px;
+  }
+  .site-footer .footer-brand{
+    grid-column:1 / -1 !important;
+    grid-row:1 !important;
+    justify-self:end !important;
+  }
+  .site-footer .footer-brand-logo{
+    width:clamp(155px,48vw,205px) !important;
+  }
+  .site-footer .footer-brand .social-row{
+    justify-content:flex-end;
+  }
+}
