@@ -2274,3 +2274,6 @@ body.event-overlay-open{overflow:hidden}
   margin-left:2px;
 }
 
+
+/* Ensure every required-field asterisk in the homepage inquiry form is red. */
+.contact-inquiry-form label .required-mark{color:#ff0000 !important;}
