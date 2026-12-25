@@ -2640,3 +2640,26 @@ h6 span,h6 em,h6 strong,
     background:transparent !important;
   }
 }
+
+
+/* Navigation and footer links: white at rest, yellow on hover/focus. */
+.site-header .nav .nav-link,
+.site-header .nav .nav-dropdown-toggle,
+.site-header .nav .dropdown-menu a,
+.site-header .nav .nav-contact-mobile,
+.site-footer .footer-col a{
+  color:#fff !important;
+  transition:color .18s ease;
+}
+.site-header .nav .nav-link:hover,
+.site-header .nav .nav-link:focus-visible,
+.site-header .nav .nav-dropdown-toggle:hover,
+.site-header .nav .nav-dropdown-toggle:focus-visible,
+.site-header .nav .dropdown-menu a:hover,
+.site-header .nav .dropdown-menu a:focus-visible,
+.site-header .nav .nav-contact-mobile:hover,
+.site-header .nav .nav-contact-mobile:focus-visible,
+.site-footer .footer-col a:hover,
+.site-footer .footer-col a:focus-visible{
+  color:#FFF000 !important;
+}
