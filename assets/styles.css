@@ -2599,3 +2599,44 @@ h6 span,h6 em,h6 strong,
     background-color:#010101 !important;
   }
 }
+
+
+/* Header surface: stay transparent at rest; turn black only while the
+   pointer is over the full header. Preserve all existing header dimensions. */
+.site-header,
+.site-header.scrolled{
+  background:transparent !important;
+  background-color:transparent !important;
+  transition:background-color .2s ease;
+}
+.site-header:hover,
+.site-header.scrolled:hover{
+  background:#010101 !important;
+  background-color:#010101 !important;
+}
+
+/* Square dropdown panel with consistently white navigation labels. */
+.site-header .dropdown-menu{
+  border-radius:0 !important;
+}
+.site-header .dropdown-menu a{
+  color:#fff !important;
+  border-radius:0 !important;
+}
+.site-header .dropdown-menu a:hover,
+.site-header .dropdown-menu a:focus-visible{
+  color:#fff !important;
+}
+@media(max-width:900px){
+  .site-header .nav{
+    background:transparent !important;
+    background-color:transparent !important;
+  }
+  .site-header:hover .nav{
+    background:#010101 !important;
+    background-color:#010101 !important;
+  }
+  .site-header .dropdown-menu{
+    background:transparent !important;
+  }
+}
