@@ -2210,3 +2210,33 @@ body.event-overlay-open{overflow:hidden}
   .contact-inquiry-form .form-grid{grid-template-columns:1fr;gap:15px}
   .contact-inquiry-form .field.full{grid-column:auto}
 }
+
+
+/* Header shopping cart: paired with Contact and reserved for KENAME FC. */
+.header-actions{
+  justify-self:end;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-cart{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:50%;
+  color:#fff;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.nav-cart svg{display:block;width:20px;height:20px}
+.nav-cart:hover,.nav-cart:focus-visible{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--ink);
+}
+@media(max-width:680px){
+  .header-actions{margin-left:auto;margin-right:12px}
+  .nav-cart{width:39px;height:39px}
+  .nav-contact{display:none}
+}
