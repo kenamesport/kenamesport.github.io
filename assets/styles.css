@@ -2512,7 +2512,7 @@ h6 span,h6 em,h6 strong,
 
 /* Animated gradient text fill for the site's monochromatic-gradient headings. */
 :root{
-  --heading-gradient:linear-gradient(45deg,#FDF1FF 0%,#FB93FF 50%,#C84AD3 100%);
+  --heading-gradient:linear-gradient(45deg,#f960eb 0%,#ff854d 50%,#fff41f 100%);
 }
 h1,h2,h3,h4,h5,h6,
 h1 span,h1 em,h1 strong,
