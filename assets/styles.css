@@ -2547,3 +2547,16 @@ h6 span,h6 em,h6 strong,
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
 }
+
+
+/* White card titles requested for the homepage and the Since 1895 feature. */
+#destinations .trip-card h3,
+.eco-card-copy h3,
+.news-editorial-card .news-editorial-copy h3,
+.been-copy h3,
+.media-feature-card .news-editorial-copy h3{
+  background:none !important;
+  background-image:none !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
