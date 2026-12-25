@@ -2393,3 +2393,21 @@ body.event-overlay-open{overflow:hidden}
   box-shadow:none !important;
   text-shadow:none !important;
 }
+
+
+/* Match the inquiry submit button hover to the header Contact button:
+   yellow fills the button itself, with no outside glow. */
+.contact-inquiry-form button.button,
+.contact-inquiry-form input.button{
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.contact-inquiry-form button.button:hover,
+.contact-inquiry-form button.button:focus-visible,
+.contact-inquiry-form input.button:hover,
+.contact-inquiry-form input.button:focus-visible{
+  background:var(--gold) !important;
+  color:var(--ink) !important;
+  border-color:var(--gold) !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+}
