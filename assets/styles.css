@@ -2378,3 +2378,18 @@ body.event-overlay-open{overflow:hidden}
     margin-top:18px;
   }
 }
+
+
+/* Match the header Contact hover to the footer social icon treatment:
+   yellow fills the button itself, without an outside glow. */
+.nav-contact{
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.nav-contact:hover,
+.nav-contact:focus-visible{
+  background:var(--gold) !important;
+  color:var(--ink) !important;
+  border-color:var(--gold) !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+}
