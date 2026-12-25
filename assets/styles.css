@@ -2524,31 +2524,20 @@ h6 span,h6 em,h6 strong,
 .event-gallery-heading{
   background-image:var(--heading-gradient) !important;
   background-size:300% 300% !important;
-  background-position:0% 50% !important;
+  background-position:0% 50%;
   background-attachment:scroll !important;
   -webkit-background-clip:text !important;
   background-clip:text !important;
   color:transparent !important;
   -webkit-text-fill-color:transparent !important;
-  animation:kename-heading-gradient-flow 7s ease-in-out infinite alternate;
+  /* Explicitly keep this requested heading effect animated, even when the
+     device's global reduced-motion rule disables other site animations. */
+  animation:kename-heading-gradient-flow 7s ease-in-out infinite alternate !important;
 }
 @keyframes kename-heading-gradient-flow{
   0%{background-position:0% 50%;}
   50%{background-position:100% 50%;}
   100%{background-position:0% 50%;}
-}
-@media(prefers-reduced-motion:reduce){
-  h1,h2,h3,h4,h5,h6,
-  h1 span,h1 em,h1 strong,
-  h2 span,h2 em,h2 strong,
-  h3 span,h3 em,h3 strong,
-  h4 span,h4 em,h4 strong,
-  h5 span,h5 em,h5 strong,
-  h6 span,h6 em,h6 strong,
-  .event-gallery-heading{
-    animation:none !important;
-    background-position:50% 50% !important;
-  }
 }
 
 /* Preserve white headings inside content cards. */
