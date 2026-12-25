@@ -23,7 +23,7 @@ const header = `
 </header>`;
 const footer = `
 <footer class="site-footer"><div class="footer-main">
-<div class="footer-brand"><a class="brand" href="${home}" aria-label="KENAME Sport home"><span class="brand-word">KENAME</span><img class="footer-brand-logo" src="${logo}" alt="KENAME logo"></a><div class="social-row" aria-label="KENAME Sport social media">
+<div class="footer-brand"><a class="brand footer-logo-link" href="${home}" aria-label="KENAME Sport home"><img class="footer-brand-logo" src="${logo}" alt="KENAME logo"></a><div class="social-row" aria-label="KENAME Sport social media">
 <a href="https://www.instagram.com/kenamesport" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
 <a href="https://www.tiktok.com/@kenamesport" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
