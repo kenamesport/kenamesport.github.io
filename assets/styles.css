@@ -2508,3 +2508,41 @@ h6 span,h6 em,h6 strong,
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
 }
+
+
+/* Final heading treatment: replace previous heading palettes with a
+   continuous pink-to-yellow gradient that moves with the viewport on scroll. */
+:root{
+  --heading-gradient:linear-gradient(135deg,#ff66c4 0%,#ffde59 100%);
+}
+h1,h2,h3,h4,h5,h6,
+h1 span,h1 em,h1 strong,
+h2 span,h2 em,h2 strong,
+h3 span,h3 em,h3 strong,
+h4 span,h4 em,h4 strong,
+h5 span,h5 em,h5 strong,
+h6 span,h6 em,h6 strong,
+.event-gallery-heading{
+  background-image:var(--heading-gradient) !important;
+  background-size:100vw 100vh !important;
+  background-position:center center !important;
+  background-attachment:fixed !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+}
+
+/* Preserve white headings inside content cards. */
+.content-card h1,.content-card h2,.content-card h3,
+.content-card h4,.content-card h5,.content-card h6,
+.content-card h1 span,.content-card h1 em,.content-card h1 strong,
+.content-card h2 span,.content-card h2 em,.content-card h2 strong,
+.content-card h3 span,.content-card h3 em,.content-card h3 strong,
+.content-card h4 span,.content-card h4 em,.content-card h4 strong,
+.content-card h5 span,.content-card h5 em,.content-card h5 strong,
+.content-card h6 span,.content-card h6 em,.content-card h6 strong{
+  background:none !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
