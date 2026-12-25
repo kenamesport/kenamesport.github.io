@@ -13,7 +13,12 @@ const header = `
 <div class="nav-group"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Shop <span class="chevron" aria-hidden="true"></span></button><div class="dropdown-menu"><a href="${page("kename-fc.html")}">KENAME FC</a></div></div>
 <a class="nav-contact-mobile" href="${home}#contact">Contact</a>
 </nav>
+<div class="header-actions">
+<a class="nav-cart" href="${page("kename-fc.html")}" aria-label="Shopping cart, KENAME FC store coming soon" title="KENAME FC shopping cart">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+</a>
 <a class="nav-contact" href="${home}#contact">Contact</a>
+</div>
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>`;
 const footer = `
