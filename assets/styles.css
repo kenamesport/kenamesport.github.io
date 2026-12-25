@@ -2708,3 +2708,73 @@ h6 span,h6 em,h6 strong,
   color:#fff !important;
   -webkit-text-fill-color:#fff !important;
 }
+
+
+/* WeTravel destination comparison cards on the Travel page. */
+.wetravel-trip-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+}
+.wetravel-trip{
+  position:relative;
+  isolation:isolate;
+  min-height:470px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:flex-start;
+  padding:clamp(26px,4vw,46px);
+  color:#fff;
+  background-position:center;
+  background-size:cover;
+  text-decoration:none;
+  transition:transform .25s ease,filter .25s ease;
+}
+.wetravel-trip::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(0deg,rgba(1,1,1,.94) 0%,rgba(1,1,1,.48) 48%,rgba(1,1,1,.08) 100%);
+  transition:opacity .25s ease;
+}
+.wetravel-trip:hover,
+.wetravel-trip:focus-visible{
+  transform:translateY(-5px);
+  filter:saturate(1.08);
+}
+.wetravel-warsaw{
+  background-image:url("https://images.pexels.com/photos/32328590/pexels-photo-32328590.jpeg?auto=compress&cs=tinysrgb&w=1400");
+}
+.wetravel-brazil{
+  background-image:url("https://images.pexels.com/photos/16304155/pexels-photo-16304155.jpeg?auto=compress&cs=tinysrgb&w=1400");
+}
+.wetravel-trip-kicker,
+.wetravel-trip-date,
+.wetravel-trip-action{
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.18em;
+  line-height:1.5;
+}
+.wetravel-trip-kicker{color:#fff41f;margin-bottom:16px}
+.wetravel-trip-title{
+  display:block;
+  font:800 clamp(34px,4vw,58px)/.94 Manrope,sans-serif;
+  letter-spacing:-.055em;
+  margin-bottom:18px;
+}
+.wetravel-trip-date{color:#fff;margin-bottom:28px}
+.wetravel-trip-action{
+  color:#fff41f;
+  border-bottom:1px solid #fff41f;
+  padding-bottom:8px;
+}
+@media(max-width:680px){
+  .wetravel-trip-grid{grid-template-columns:1fr;gap:16px}
+  .wetravel-trip{min-height:390px}
+}
