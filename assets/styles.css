@@ -2240,3 +2240,30 @@ body.event-overlay-open{overflow:hidden}
   .nav-cart{width:39px;height:39px}
   .nav-contact{display:none}
 }
+
+/* Header refinement: remove the bag's outline and move the yellow glow to Contact. */
+.nav-cart{
+  width:auto;
+  height:auto;
+  padding:8px 4px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.nav-cart:hover,.nav-cart:focus-visible{
+  background:transparent;
+  border-color:transparent;
+  color:#fff;
+  box-shadow:none;
+}
+.nav-contact{
+  transition:color .2s ease,border-color .2s ease,box-shadow .2s ease,text-shadow .2s ease;
+}
+.nav-contact:hover,.nav-contact:focus-visible{
+  color:var(--gold)!important;
+  border-color:var(--gold);
+  box-shadow:0 0 7px rgba(255,255,0,.65),0 0 17px rgba(255,255,0,.38);
+  text-shadow:0 0 8px rgba(255,255,0,.55);
+}
+
