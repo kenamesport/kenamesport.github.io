@@ -2434,3 +2434,23 @@ h2 em,
 .event-gallery-heading{
   color:#FFF000 !important;
 }
+
+/* Site-wide diagonal heading gradient: one continuous colour flow across
+   each heading, from the upper-left toward the lower-right. */
+:root{
+  --heading-gradient:linear-gradient(135deg,#0e1938 0%,#6b41bf 38%,#f359d2 72%,#ffc2c3 100%);
+}
+h1,h2,h3,h4,h5,h6,
+h1 span,h1 em,h1 strong,
+h2 span,h2 em,h2 strong,
+h3 span,h3 em,h3 strong,
+h4 span,h4 em,h4 strong,
+h5 span,h5 em,h5 strong,
+h6 span,h6 em,h6 strong,
+.event-gallery-heading{
+  background:var(--heading-gradient) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+}
