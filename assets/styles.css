@@ -2477,3 +2477,34 @@ h6 span,h6 em,h6 strong,
   color:transparent !important;
   -webkit-text-fill-color:transparent !important;
 }
+
+
+/* Content cards: keep their headings white instead of using the site-wide gradient. */
+.content-card h1,
+.content-card h2,
+.content-card h3,
+.content-card h4,
+.content-card h5,
+.content-card h6,
+.content-card h1 span,
+.content-card h1 em,
+.content-card h1 strong,
+.content-card h2 span,
+.content-card h2 em,
+.content-card h2 strong,
+.content-card h3 span,
+.content-card h3 em,
+.content-card h3 strong,
+.content-card h4 span,
+.content-card h4 em,
+.content-card h4 strong,
+.content-card h5 span,
+.content-card h5 em,
+.content-card h5 strong,
+.content-card h6 span,
+.content-card h6 em,
+.content-card h6 strong{
+  background:none !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
