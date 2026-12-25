@@ -2510,9 +2510,7 @@ h6 span,h6 em,h6 strong,
 }
 
 
-/* Final heading treatment: continuous three-colour gradient.
-   The fixed viewport-sized background stays in place while the headings
-   move through it during page scrolling, creating a visible flowing effect. */
+/* Animated gradient text fill for the site's monochromatic-gradient headings. */
 :root{
   --heading-gradient:linear-gradient(45deg,#c5beeb 0%,#f45ff2 50%,#fff000 100%);
 }
@@ -2525,13 +2523,32 @@ h5 span,h5 em,h5 strong,
 h6 span,h6 em,h6 strong,
 .event-gallery-heading{
   background-image:var(--heading-gradient) !important;
-  background-size:100vw 100vh !important;
-  background-position:center center !important;
-  background-attachment:fixed !important;
+  background-size:300% 300% !important;
+  background-position:0% 50% !important;
+  background-attachment:scroll !important;
   -webkit-background-clip:text !important;
   background-clip:text !important;
   color:transparent !important;
   -webkit-text-fill-color:transparent !important;
+  animation:kename-heading-gradient-flow 7s ease-in-out infinite alternate;
+}
+@keyframes kename-heading-gradient-flow{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@media(prefers-reduced-motion:reduce){
+  h1,h2,h3,h4,h5,h6,
+  h1 span,h1 em,h1 strong,
+  h2 span,h2 em,h2 strong,
+  h3 span,h3 em,h3 strong,
+  h4 span,h4 em,h4 strong,
+  h5 span,h5 em,h5 strong,
+  h6 span,h6 em,h6 strong,
+  .event-gallery-heading{
+    animation:none !important;
+    background-position:50% 50% !important;
+  }
 }
 
 /* Preserve white headings inside content cards. */
