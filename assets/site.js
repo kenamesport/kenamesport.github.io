@@ -15,7 +15,7 @@ const header = `
 </nav>
 <div class="header-actions">
 <a class="nav-cart" href="${page("kename-fc.html")}" aria-label="Shopping cart, KENAME FC store coming soon" title="KENAME FC shopping cart">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l1 13h-15l1-13Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
 </a>
 <a class="nav-contact" href="${home}#contact">Contact</a>
 </div>
