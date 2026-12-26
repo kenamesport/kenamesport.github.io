@@ -166,6 +166,15 @@ if (isHomePage) {
   const targets = [];
   document.querySelectorAll("main h1,main h2").forEach(heading => {
     const label = normalize(heading);
+    if (heading.matches(".hero h1")) {
+      const heroText = heading.querySelector(".hero-title-text");
+      if (heroText) {
+        heroText.classList.add("scroll-text-reveal");
+        heroText.style.setProperty("--reveal-base", "#fdf5b9");
+        targets.push(heroText);
+      }
+      return;
+    }
     if (heading.matches(".our-founder-page .page-hero h1")) {
       const founderWord = heading.querySelector(".founder-word-reveal");
       if (founderWord) {
