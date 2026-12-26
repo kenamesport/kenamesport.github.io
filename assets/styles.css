@@ -3600,3 +3600,11 @@ body.our-founder-page .founder-bio p:first-child{
     background-position:50% 50%!important;
   }
 }
+
+
+/* The homepage hero uses only the user's uploaded video. No stock-photo
+   background should flash while the video is loading or autoplay is pending. */
+.hero{
+  background-image:none!important;
+  background-color:#010101!important;
+}
