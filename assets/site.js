@@ -177,7 +177,7 @@ if (isHomePage) {
       label === "EXPERIENCE HER GAME" ? "#fdf5b9" :
       ["WHERE THE GAME TAKES YOU","OUR FRAMEWORK","KENAME IN THE NEWS","WHERE WE'VE BEEN","OUR PARTNERS"].includes(label) ? "#888" : "#fff");
     const align = getComputedStyle(heading).textAlign;
-    heading.style.marginInline = align === "center" ? "auto" : align === "right" ? "0 0 0 auto" : "0 auto 0 0";
+    heading.style.marginInline = align === "center" ? "auto" : align === "right" ? "0 0" : "0";
     targets.push(heading);
   });
   if (!targets.length) return;
