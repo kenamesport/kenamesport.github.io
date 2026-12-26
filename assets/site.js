@@ -213,6 +213,31 @@ if (isHomePage) {
     if ((!wanted.has(label) && !isMajorDisplayHeading) ||
         heading.closest(".site-header,.site-footer,.eco-card-copy,.eco-card,.trip-card,.content-card,.news-card,.been-card,.event-card")) return;
 
+    if (label === "WHERE THE GAME TAKES YOU") {
+      // Give every word its own clipped reveal layer. Each layer begins at
+      // that word's first letter, so W / T / G / T / Y reveal in parallel.
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach(node => {
+        const parts = node.nodeValue.split(/(\\s+)/);
+        if (!parts.some(part => part.trim())) return;
+        const fragment = document.createDocumentFragment();
+        parts.forEach(part => {
+          if (!part) return;
+          if (/^\\s+$/.test(part)) {
+            fragment.appendChild(document.createTextNode(part));
+          } else {
+            const word = document.createElement("span");
+            word.className = "scroll-reveal-word";
+            word.textContent = part;
+            fragment.appendChild(word);
+          }
+        });
+        node.parentNode.replaceChild(fragment, node);
+      });
+      heading.classList.add("word-origin-reveal");
+    }
     heading.classList.add("scroll-text-reveal");
     heading.style.setProperty("--reveal-base",
       label === "EXPERIENCE HER GAME" ? "#fdf5b9" :
