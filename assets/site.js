@@ -178,7 +178,9 @@ if (isHomePage) {
       const start = viewport * 0.88;
       const finish = viewport * 0.28;
       const progress = clamp((start - rect.top) / (start - finish));
-      heading.style.setProperty("--gradient-position", (progress * 100).toFixed(2) + "%");
+      const progressPercent = (progress * 100).toFixed(2) + "%";
+      heading.style.setProperty("--reveal-progress", progressPercent);
+      heading.style.setProperty("--gradient-position", progressPercent);
     });
   };
   let ticking = false;
