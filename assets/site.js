@@ -127,3 +127,70 @@ if (isHomePage) {
   previous?.addEventListener("click", () => scrollGallery(-1));
   next?.addEventListener("click", () => scrollGallery(1));
 })();
+
+
+/* Scroll-synced monochromatic text reveal.
+   Each word brightens in sequence as its heading moves through the viewport. */
+(() => {
+  const headings = document.querySelectorAll("h1,h2,h3,h4,h5,h6,.event-gallery-heading");
+  const targets = [];
+  headings.forEach(heading => {
+    if (heading.closest(".content-card,#destinations .trip-card")) return;
+    if (heading.dataset.scrollRevealReady) return;
+    heading.dataset.scrollRevealReady = "true";
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
+      acceptNode: node => node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let wordIndex = 0;
+    nodes.forEach(node => {
+      const fragment = document.createDocumentFragment();
+      const parts = node.nodeValue.split(/(\s+)/);
+      parts.forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          fragment.appendChild(document.createTextNode(part));
+        } else {
+          const word = document.createElement("span");
+          word.className = "scroll-reveal-word";
+          word.dataset.wordIndex = String(wordIndex++);
+          word.textContent = part;
+          fragment.appendChild(word);
+        }
+      });
+      node.parentNode.replaceChild(fragment, node);
+    });
+    if (wordIndex) {
+      heading.classList.add("scroll-text-reveal");
+      heading.dataset.wordCount = String(wordIndex);
+      targets.push(heading);
+    }
+  });
+
+  if (!targets.length) return;
+  const update = () => {
+    const viewport = window.innerHeight || document.documentElement.clientHeight;
+    targets.forEach(heading => {
+      const rect = heading.getBoundingClientRect();
+      const start = viewport * 0.88;
+      const finish = viewport * 0.28;
+      const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - finish)));
+      const count = Number(heading.dataset.wordCount || 1);
+      heading.querySelectorAll(".scroll-reveal-word").forEach(word => {
+        const index = Number(word.dataset.wordIndex);
+        const wordProgress = Math.max(0, Math.min(1, (progress * count - index) / 0.85));
+        word.style.setProperty("--word-reveal", String(wordProgress));
+      });
+    });
+  };
+  let ticking = false;
+  const requestUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  };
+  addEventListener("scroll", requestUpdate, { passive: true });
+  addEventListener("resize", requestUpdate, { passive: true });
+  update();
+})();
