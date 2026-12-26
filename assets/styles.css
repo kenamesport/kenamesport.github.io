@@ -2808,8 +2808,8 @@ h6 span,h6 em,h6 strong,
 
 
 /* Combined Gradient Scroll Text:
-   White is the unrevealed state. The full word receives the gradient together,
-   so the reveal never slices through the final letters. */
+   Each word switches from white to a fully painted 135-degree gradient.
+   No character-level clipping or partially transparent gradient fill. */
 .scroll-text-reveal{
   background:none !important;
   background-image:none !important;
@@ -2837,20 +2837,18 @@ h6 span,h6 em,h6 strong,
   line-height:inherit;
   letter-spacing:inherit;
   background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%);
-  background-size:220% 220%;
-  background-position:var(--word-position,100%) 0%;
+  background-size:100% 100%;
+  background-position:center;
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
   -webkit-text-fill-color:transparent;
   opacity:var(--word-reveal,0);
-  transition:opacity .16s linear,background-position .12s linear;
+  transition:opacity .22s ease;
   pointer-events:none;
 }
 @media(prefers-reduced-motion:reduce){
   .scroll-text-reveal .scroll-reveal-word::before{
-    background-position:50% 50%;
-    background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%);
     opacity:1;
     transition:none;
   }
