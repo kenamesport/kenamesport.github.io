@@ -3504,3 +3504,26 @@ body.our-founder-page .founder-bio p:first-child{
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
 }
+
+
+/* Hero arrival: bring each word in with a brief, coordinated stagger.
+   The ivory base remains visible until the scroll-driven gradient activates. */
+.hero h1 .hero-title-text .hero-word{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(0.22em);
+  animation:heroWordArrival .42s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.hero h1 .hero-title-text .hero-word:nth-of-type(1){animation-delay:0s}
+.hero h1 .hero-title-text .hero-word:nth-of-type(2){animation-delay:.12s}
+.hero h1 .hero-title-text .hero-word:nth-of-type(3){animation-delay:.24s}
+@keyframes heroWordArrival{
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 .hero-title-text .hero-word{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
