@@ -2805,3 +2805,26 @@ h6 span,h6 em,h6 strong,
   .wetravel-embed-grid{grid-template-columns:1fr;gap:18px}
   .wetravel-trip-iframe{height:700px}
 }
+
+
+/* Ultimate Scroll Reveal-inspired monochromatic heading treatment. */
+.scroll-text-reveal{
+  background:none !important;
+  background-image:none !important;
+  background-attachment:scroll !important;
+  color:inherit !important;
+  -webkit-text-fill-color:initial !important;
+}
+.scroll-text-reveal .scroll-reveal-word{
+  display:inline;
+  background-image:linear-gradient(135deg,#fff41f 0%,#f960eb 50%,#ff854d 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  opacity:calc(.22 + (var(--word-reveal,0) * .78));
+  transition:opacity .08s linear;
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-text-reveal .scroll-reveal-word{transition:none;}
+}
