@@ -3741,3 +3741,18 @@ body.our-founder-page .founder-bio p:first-child{
   .hero h1 .hero-title-text .hero-word{animation:none!important;opacity:1!important;transform:none!important}
   .hero h1 .hero-title-text.hero-gradient-intro{clip-path:none!important;animation:none!important}
 }
+
+
+/* Prevent the final glyph in the OUR PARTNERS heading from being clipped. */
+.partners > h2{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  margin-left:auto;
+  margin-right:auto;
+  padding-right:.12em;
+  overflow:visible!important;
+}
+.partners > h2 em{
+  overflow:visible!important;
+}
