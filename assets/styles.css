@@ -3290,22 +3290,31 @@ img,video{height:auto}
 }
 
 
-/* Scroll-linked oversized gradient clipped to the heading's letterforms.
-   The first color repeats at the end so the sweep loops without a hard edge. */
+/* Combined scroll-progress text reveal and oversized scroll-driven gradient sweep.
+   The base-color mask retreats from left to right as the gradient itself moves
+   across the full 300%-wide clipped text background. */
 .scroll-text-reveal{
+  --reveal-progress:0%;
+  --reveal-base:#fff;
   --gradient-position:0%;
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
   background-color:transparent!important;
-  background-image:linear-gradient(
-    135deg,
-    #f960eb 0%,
-    #fff741 33.333%,
-    #ff854d 66.666%,
-    #f960eb 100%
-  )!important;
-  background-size:300% 100%!important;
-  background-position:var(--gradient-position) 50%!important;
+  background-image:
+    linear-gradient(to right,
+      transparent 0%,
+      transparent var(--reveal-progress),
+      var(--reveal-base) var(--reveal-progress),
+      var(--reveal-base) 100%),
+    linear-gradient(
+      135deg,
+      #f960eb 0%,
+      #fff741 33.333%,
+      #ff854d 66.666%,
+      #f960eb 100%
+    )!important;
+  background-size:100% 100%,300% 100%!important;
+  background-position:0 0,var(--gradient-position) 50%!important;
   background-repeat:no-repeat!important;
   background-attachment:scroll!important;
   -webkit-background-clip:text!important;
@@ -3320,6 +3329,14 @@ img,video{height:auto}
 }
 @media(prefers-reduced-motion:reduce){
   .scroll-text-reveal{
+    background-image:linear-gradient(
+      135deg,
+      #f960eb 0%,
+      #fff741 33.333%,
+      #ff854d 66.666%,
+      #f960eb 100%
+    )!important;
+    background-size:300% 100%!important;
     background-position:50% 50%!important;
   }
 }
