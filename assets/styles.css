@@ -2837,7 +2837,7 @@ h6 span,h6 em,h6 strong,
   background-clip:text;
   color:transparent;
   -webkit-text-fill-color:transparent;
-  clip-path:inset(0 calc((1 - var(--word-reveal,0)) * 100%) 0 0);
+  clip-path:inset(0 var(--word-clip,100%) 0 0);
   transition:background-position .12s linear,clip-path .08s linear;
   pointer-events:none;
 }
