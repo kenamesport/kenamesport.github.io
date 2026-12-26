@@ -171,7 +171,7 @@ if (isHomePage) {
       if (heroText) {
         // Drive the hero title from the same reversible scroll-progress
         // system as the other display headings. The words share one progress
-        // value; CSS reveals the gradient vertically, from top to bottom.
+        // value; CSS reveals the gradient from left to right.
         heroText.classList.add("hero-scroll-progress");
         heroText.querySelectorAll(".hero-word").forEach(word => {
           word.classList.add("hero-gradient-active");
