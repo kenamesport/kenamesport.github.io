@@ -2915,3 +2915,11 @@ h6 span,h6 em,h6 strong,
   #destinations .trip-grid{grid-template-columns:1fr !important}
   #destinations .trip-card{min-height:390px}
 }
+
+
+/* Use the exact Warsaw Old Town photo from the Experience Warsaw '27 WeTravel gallery. */
+#destinations .trip-card.trip-warsaw{
+  background-image:
+    linear-gradient(0deg,rgba(1,1,1,.94) 0%,rgba(1,1,1,.44) 55%,rgba(1,1,1,.08) 100%),
+    url("https://cdn.filestackcontent.com/rotate=deg:exif/resize=fit:max,width:1920/quality:v:75/compress/cache=expiry:2628000/fallback=file:Xu0gjpvjQiiQvA1XotaF,cache:2628000/Xu0gjpvjQiiQvA1XotaF") !important;
+}
