@@ -169,12 +169,16 @@ if (isHomePage) {
     if (heading.matches(".hero h1")) {
       const heroText = heading.querySelector(".hero-title-text");
       if (heroText) {
-        // Let the warm-ivory base colour register briefly on arrival,
-        // then activate the shared scroll-driven gradient for the whole phrase.
+        // Keep the three staggered words visible in warm ivory briefly.
+        // Then give each word its own clipped gradient layer while driving
+        // all three from the same scroll progress and gradient position.
         window.setTimeout(() => {
-          heroText.classList.add("scroll-text-reveal");
-          heroText.style.setProperty("--reveal-base", "#fdf5b9");
-          targets.push(heroText);
+          const heroWords = heroText.querySelectorAll(".hero-word");
+          heroWords.forEach(word => {
+            word.style.setProperty("--reveal-base", "#fdf5b9");
+            word.classList.add("scroll-text-reveal");
+            targets.push(word);
+          });
           requestUpdate();
         }, 950);
       }
