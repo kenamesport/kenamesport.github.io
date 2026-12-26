@@ -3478,3 +3478,15 @@ body.our-founder-page .founder-bio p:first-child{
   body.our-founder-page .founder-portrait::after,
   body.our-founder-page .founder-portrait img{transition:none!important}
 }
+
+
+/* Keep the complete hero phrase on one animated text layer. Both lines share
+   the same scroll progress and the same continuous gradient position. */
+.hero h1 .hero-title-text{
+  display:inline-block;
+  width:max-content;
+  max-width:100%;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  vertical-align:top;
+}
