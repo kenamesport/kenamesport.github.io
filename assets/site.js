@@ -182,8 +182,8 @@ if (isHomePage) {
         const index = Number(word.dataset.wordIndex);
         const wordRect = word.getBoundingClientRect();
         const wordProgress = clamp(progress * count - index);
-        word.style.setProperty("--word-progress", wordProgress.toFixed(4));
-        word.style.setProperty("--word-offset", (wordRect.left - headingRect.left) + "px");
+        word.style.setProperty("--word-progress-pct", (wordProgress * 100).toFixed(2) + "%");
+        word.style.setProperty("--word-offset", (headingRect.left - wordRect.left) + "px");
       });
     });
   };
