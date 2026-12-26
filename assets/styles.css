@@ -3222,9 +3222,16 @@ img,video{height:auto}
 }
 
 
-/* Enlarge the Guyway logo to visually match WeTravel while keeping its centered position. */
+/* Guyway logo: enlarge the artwork without changing its centered position. */
 .partners .partner-logos-real img:first-child{
-  width:min(283px,40vw);
-  height:111px;
-  max-width:min(56vw,240px);
+  width:280px;
+  height:110px;
+  max-width:none;
+}
+@media(max-width:680px){
+  .partners .partner-logos-real img:first-child{
+    width:min(280px,75vw);
+    height:110px;
+    max-width:none;
+  }
 }
