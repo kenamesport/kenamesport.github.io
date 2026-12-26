@@ -3235,3 +3235,34 @@ img,video{height:auto}
     max-width:none;
   }
 }
+
+
+/* Explicit final styling for the named scroll-progress headings. */
+.scroll-text-reveal{
+  background:none!important;
+  background-image:none!important;
+  background-attachment:scroll!important;
+}
+.scroll-text-reveal .scroll-reveal-word{
+  display:inline-block;
+  position:relative;
+  white-space:pre-wrap;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  background-image:
+    linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%),
+    linear-gradient(to right,transparent 0%,transparent var(--word-progress-pct,0%),#fff var(--word-progress-pct,0%),#fff 100%)!important;
+  background-size:var(--heading-width,100%) 100%,100% 100%!important;
+  background-position:var(--word-offset,0px) 0,0 0!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-text-reveal .scroll-reveal-word{
+    background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
+    background-size:var(--heading-width,100%) 100%!important;
+    background-position:var(--word-offset,0px) 0!important;
+  }
+}
