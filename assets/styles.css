@@ -3762,3 +3762,20 @@ body.our-founder-page .founder-bio p:first-child{
 .partners h2.scroll-text-reveal{
   background-position:0 0,50% 50%!important;
 }
+
+
+/* OUR PARTNERS: paint the terminal S independently so the gradient covers
+   the complete glyph instead of ending at the heading's clipped text edge. */
+.partners > h2 em .partner-final-s{
+  display:inline-block;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  background-image:linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
+  background-size:300% 100%!important;
+  background-position:50% 50%!important;
+  background-repeat:no-repeat!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  padding-right:.035em;
+  margin-right:-.035em;
+}
