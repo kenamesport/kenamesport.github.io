@@ -3200,9 +3200,9 @@ img,video{height:auto}
   -webkit-text-fill-color:transparent!important;
   background-image:
     linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%),
-    linear-gradient(to right,transparent 0%,transparent calc(var(--word-progress,0)*100%),#fff calc(var(--word-progress,0)*100%),#fff 100%);
+    linear-gradient(to right,transparent 0%,transparent var(--word-progress-pct,0%),#fff var(--word-progress-pct,0%),#fff 100%);
   background-size:var(--heading-width,100%) 100%,100% 100%;
-  background-position:calc(var(--word-offset,0px)*-1) 0,0 0;
+  background-position:var(--word-offset,0px) 0,0 0;
   background-repeat:no-repeat;
   -webkit-background-clip:text!important;
   background-clip:text!important;
@@ -3211,6 +3211,6 @@ img,video{height:auto}
   .scroll-text-reveal .scroll-reveal-word{
     background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
     background-size:var(--heading-width,100%) 100%!important;
-    background-position:calc(var(--word-offset,0px)*-1) 0!important;
+    background-position:var(--word-offset,0px) 0!important;
   }
 }
