@@ -181,7 +181,7 @@ if (isHomePage) {
       heading.querySelectorAll(".scroll-reveal-word").forEach(word => {
         const index = Number(word.dataset.wordIndex);
         const fullyRevealed = progress * count >= index + 0.55;
-        word.style.setProperty("--word-reveal", fullyRevealed ? "1" : "0");
+        word.classList.toggle("is-revealed", fullyRevealed);
       });
     });
   };
