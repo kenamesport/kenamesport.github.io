@@ -3518,7 +3518,8 @@ body.our-founder-page .founder-bio p:first-child{
 .hero h1 .hero-title-text .hero-word:nth-of-type(2){animation-delay:.12s}
 .hero h1 .hero-title-text .hero-word:nth-of-type(3){animation-delay:.24s}
 @keyframes heroWordArrival{
-  from{opacity:0;transform:translateY(0.22em)}
+  /* Descend into place from above, the reverse of Canva's Rise motion. */
+  from{opacity:0;transform:translateY(-0.22em)}
   to{opacity:1;transform:translateY(0)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -3672,11 +3673,12 @@ body.our-founder-page .founder-bio p:first-child{
   -webkit-text-fill-color:transparent!important;
   background-color:transparent!important;
   background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
-  background-size:100% 100%!important;
-  background-position:50% 50%!important;
+  background-size:300% 100%!important;
+  background-position:0% 50%!important;
   background-repeat:no-repeat!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
+  animation:heroGradientFlow 7s ease-in-out infinite alternate!important;
 }
 .hero h1 .hero-title-text.hero-gradient-intro .hero-word:first-child{
   background-image:radial-gradient(circle at 50% 50%,
@@ -3685,6 +3687,12 @@ body.our-founder-page .founder-bio p:first-child{
     #eeb0d0 48%,
     #f5c59a 72%,
     #ff854d 100%)!important;
+  background-size:100% 100%!important;
+  animation:none!important;
+}
+@keyframes heroGradientFlow{
+  from{background-position:0% 50%}
+  to{background-position:100% 50%}
 }
 @keyframes heroPhraseSwipe{
   from{clip-path:inset(0 100% 0 0)}
