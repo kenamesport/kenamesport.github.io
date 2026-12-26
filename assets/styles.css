@@ -2808,8 +2808,8 @@ h6 span,h6 em,h6 strong,
 
 
 /* Combined Gradient Scroll Text:
-   White is the unrevealed state; the requested brand gradient sweeps across
-   each word as scroll progress advances. */
+   White is the unrevealed state; the requested 135-degree gradient sweeps
+   across each word as scroll progress advances. */
 .scroll-text-reveal{
   background:none !important;
   background-image:none !important;
@@ -2830,7 +2830,7 @@ h6 span,h6 em,h6 strong,
   inset:0;
   overflow:hidden;
   white-space:pre-wrap;
-  background-image:linear-gradient(90deg,#811460 0%,#ff4291 50%,#f7ff3c 100%);
+  background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%);
   background-size:400% 100%;
   background-position:var(--word-position,100%) 0%;
   -webkit-background-clip:text;
@@ -2844,7 +2844,7 @@ h6 span,h6 em,h6 strong,
 @media(prefers-reduced-motion:reduce){
   .scroll-text-reveal .scroll-reveal-word::before{
     background-position:0% 0%;
-    background-image:linear-gradient(90deg,#811460 0%,#ff4291 50%,#f7ff3c 100%);
+    background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%);
     clip-path:none;
     transition:none;
   }
