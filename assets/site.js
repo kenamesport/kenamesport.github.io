@@ -129,7 +129,7 @@ if (isHomePage) {
 })();
 
 
-/* Scroll-linked gradient position: progress is reversible and freezes when scrolling stops. */
+/* Unified scroll-progress text reveal and reversible gradient sweep. */
 (() => {
   const wanted = new Set([
     "EXPERIENCE HER GAME",
@@ -143,29 +143,41 @@ if (isHomePage) {
     "OUR VISION",
     "BEHIND THE NAME",
     "MEET THE FOUNDER",
+    "WHO WE ARE",
     "MATCHDAY",
     "TRAVEL",
     "MEDIA",
     "CONSULTING",
     "KENAME FC",
-    "COMING SOON"
+    "COMING SOON",
+    "TERMS",
+    "PRIVACY POLICY"
   ]);
   const normalize = heading => {
     const copy = heading.cloneNode(true);
     copy.querySelectorAll("br").forEach(br => br.replaceWith(document.createTextNode(" ")));
-    return (copy.innerText || copy.textContent)
+    return (copy.textContent || "")
       .replace(/[↗.]/g, " ")
+      .replace(/&nbsp;/g, " ")
       .replace(/\s+/g, " ")
       .trim()
       .toUpperCase();
   };
   const targets = [];
-  document.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(heading => {
+  document.querySelectorAll("main h1,main h2").forEach(heading => {
     const label = normalize(heading);
-    if (!wanted.has(label) || heading.closest(".site-header,.site-footer,.eco-card-copy")) return;
+    const isMajorDisplayHeading = heading.matches(
+      ".hero h1,.page-hero h1,.section-heading h2,.partners h2,.statement-inner h2,.contact-band h2"
+    );
+    if ((!wanted.has(label) && !isMajorDisplayHeading) ||
+        heading.closest(".site-header,.site-footer,.eco-card-copy,.eco-card,.trip-card,.content-card,.news-card,.been-card,.event-card")) return;
+
     heading.classList.add("scroll-text-reveal");
-    heading.style.setProperty("--reveal-base", label === "EXPERIENCE HER GAME" ? "#fdf5b9" :
+    heading.style.setProperty("--reveal-base",
+      label === "EXPERIENCE HER GAME" ? "#fdf5b9" :
       ["WHERE THE GAME TAKES YOU","OUR FRAMEWORK","KENAME IN THE NEWS","WHERE WE'VE BEEN","OUR PARTNERS"].includes(label) ? "#888" : "#fff");
+    const align = getComputedStyle(heading).textAlign;
+    heading.style.marginInline = align === "center" ? "auto" : align === "right" ? "0 0 0 auto" : "0 auto 0 0";
     targets.push(heading);
   });
   if (!targets.length) return;
@@ -173,14 +185,22 @@ if (isHomePage) {
   const clamp = value => Math.max(0, Math.min(1, value));
   const update = () => {
     const viewport = window.innerHeight || document.documentElement.clientHeight;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
     targets.forEach(heading => {
       const rect = heading.getBoundingClientRect();
-      const start = viewport * 0.88;
-      const finish = viewport * 0.28;
-      const progress = clamp((start - rect.top) / (start - finish));
-      const progressPercent = (progress * 100).toFixed(2) + "%";
-      heading.style.setProperty("--reveal-progress", progressPercent);
-      heading.style.setProperty("--gradient-position", progressPercent);
+      const documentTop = rect.top + scrollTop;
+      // Begin when the heading approaches the lower part of the viewport.
+      // Finish only after its last line has travelled toward the upper third.
+      // Clamping the first trigger to zero makes the hero title start unfilled.
+      const startScroll = Math.max(0, documentTop - viewport * 0.82);
+      const endScroll = Math.max(
+        startScroll + viewport * 0.35,
+        documentTop + rect.height - viewport * 0.32
+      );
+      const progress = clamp((scrollTop - startScroll) / (endScroll - startScroll));
+      const percent = (progress * 100).toFixed(2) + "%";
+      heading.style.setProperty("--reveal-progress", percent);
+      heading.style.setProperty("--gradient-position", percent);
     });
   };
   let ticking = false;
@@ -196,5 +216,10 @@ if (isHomePage) {
   addEventListener("resize", requestUpdate, { passive: true });
   addEventListener("load", requestUpdate, { passive: true });
   document.fonts?.ready?.then(requestUpdate);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(requestUpdate);
+    targets.forEach(heading => observer.observe(heading));
+    observer.observe(document.documentElement);
+  }
   requestUpdate();
 })();
