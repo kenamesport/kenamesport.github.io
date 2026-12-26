@@ -169,15 +169,14 @@ if (isHomePage) {
     if (heading.matches(".hero h1")) {
       const heroText = heading.querySelector(".hero-title-text");
       if (heroText) {
-        // Let all three words finish their staggered entrance first, then
-        // run the gradient reveal automatically. It must not wait for scroll.
-        window.setTimeout(() => {
-          // Apply one reveal mask to the complete phrase, not three separate
-          // word animations. This creates a single continuous left-to-right swipe.
-          heroText.classList.remove("hero-gradient-intro");
-          void heroText.offsetWidth;
-          heroText.classList.add("hero-gradient-intro");
-        }, 1100);
+        // Drive the hero title from the same reversible scroll-progress
+        // system as the other display headings. The words share one progress
+        // value; CSS reveals the gradient vertically, from top to bottom.
+        heroText.classList.add("hero-scroll-progress");
+        heroText.querySelectorAll(".hero-word").forEach(word => {
+          word.classList.add("hero-gradient-active");
+        });
+        targets.push(heroText);
       }
       return;
     }
