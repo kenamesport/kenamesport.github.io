@@ -3241,3 +3241,20 @@ img,video{height:auto}
     background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
   }
 }
+
+
+/* Homepage hero title: warm ivory is the unrevealed/base text color. */
+.hero h1.scroll-text-reveal .scroll-reveal-word{
+  background-image:
+    linear-gradient(to right,
+      transparent 0%,
+      transparent var(--word-progress-pct,0%),
+      #fdf5b9 var(--word-progress-pct,0%),
+      #fdf5b9 100%),
+    linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1.scroll-text-reveal .scroll-reveal-word{
+    background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
+  }
+}
