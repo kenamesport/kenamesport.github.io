@@ -156,6 +156,7 @@ if (isHomePage) {
           word.className = "scroll-reveal-word";
           word.dataset.wordIndex = String(wordIndex++);
           word.textContent = part;
+          word.dataset.text = part;
           fragment.appendChild(word);
         }
       });
