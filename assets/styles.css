@@ -1218,14 +1218,14 @@ body:not(.home-page) main .vision-copy{
 }
 
 
-/* Guyway partner logo: blend the white JPEG canvas into the partner-section background */
+/* Guyway partner logo: preserve the supplied PNG artwork and its original colours. */
 .partner-logos-real{
   background:transparent;
 }
 .partner-logos-real img:first-child{
   background:transparent !important;
-  mix-blend-mode:multiply !important;
-  isolation:isolate;
+  mix-blend-mode:normal !important;
+  isolation:auto !important;
   object-fit:contain;
 }
 
@@ -1928,11 +1928,12 @@ body:not(.home-page) main .vision-copy{
 }
 
 
-/* Guyway logo: blend its white JPEG canvas into the partner-section background. */
+/* Preserve the supplied Guyway PNG artwork and its original colours. */
 .partners .partner-logos-real img:first-child{
   background:transparent !important;
-  mix-blend-mode:multiply !important;
+  mix-blend-mode:normal !important;
   isolation:auto !important;
+  object-fit:contain;
 }
 
 
