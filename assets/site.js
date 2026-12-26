@@ -129,8 +129,9 @@ if (isHomePage) {
 })();
 
 
-/* Scroll-synced monochromatic text reveal.
-   Each word brightens in sequence as its heading moves through the viewport. */
+/* Scroll-synced full-word gradient reveal.
+   Each word receives the complete gradient; scroll progress changes its opacity,
+   never a clipping edge through the letters. */
 (() => {
   const headings = document.querySelectorAll("h1,h2,h3,h4,h5,h6,.event-gallery-heading");
   const targets = [];
@@ -172,18 +173,19 @@ if (isHomePage) {
   if (!targets.length) return;
   const update = () => {
     const viewport = window.innerHeight || document.documentElement.clientHeight;
+    const documentHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    const atPageBottom = window.scrollY + viewport >= documentHeight - 8;
     targets.forEach(heading => {
       const rect = heading.getBoundingClientRect();
       const start = viewport * 0.88;
       const finish = viewport * 0.28;
-      const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - finish)));
+      const progress = atPageBottom ? 1 : Math.max(0, Math.min(1, (start - rect.top) / (start - finish)));
       const count = Number(heading.dataset.wordCount || 1);
       heading.querySelectorAll(".scroll-reveal-word").forEach(word => {
         const index = Number(word.dataset.wordIndex);
         const wordProgress = Math.max(0, Math.min(1, (progress * count - index) / 0.85));
         word.style.setProperty("--word-reveal", String(wordProgress));
         word.style.setProperty("--word-position", `${(1 - wordProgress) * 100}%`);
-        word.style.setProperty("--word-clip", `${(1 - wordProgress) * 100}%`);
       });
     });
   };
