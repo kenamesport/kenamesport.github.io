@@ -166,6 +166,15 @@ if (isHomePage) {
   const targets = [];
   document.querySelectorAll("main h1,main h2").forEach(heading => {
     const label = normalize(heading);
+    if (heading.matches(".vision-copy h1")) {
+      const visionWord = heading.querySelector(".vision-word-reveal");
+      if (visionWord) {
+        visionWord.classList.add("scroll-text-reveal");
+        visionWord.style.setProperty("--reveal-base", "#fff");
+        targets.push(visionWord);
+      }
+      return;
+    }
     const isMajorDisplayHeading = heading.matches(
       ".hero h1,.page-hero h1,.section-heading h2,.partners h2,.statement-inner h2,.contact-band h2"
     );
