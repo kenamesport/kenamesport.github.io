@@ -2808,8 +2808,8 @@ h6 span,h6 em,h6 strong,
 
 
 /* Combined Gradient Scroll Text:
-   White is the unrevealed state; the requested 135-degree gradient sweeps
-   across each word as scroll progress advances. */
+   White is the unrevealed state. The full word receives the gradient together,
+   so the reveal never slices through the final letters. */
 .scroll-text-reveal{
   background:none !important;
   background-image:none !important;
@@ -2828,28 +2828,33 @@ h6 span,h6 em,h6 strong,
   content:attr(data-text);
   position:absolute;
   inset:0;
-  overflow:hidden;
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
   white-space:pre-wrap;
+  font:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
   background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%);
-  background-size:400% 100%;
+  background-size:220% 220%;
   background-position:var(--word-position,100%) 0%;
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
   -webkit-text-fill-color:transparent;
-  clip-path:inset(0 var(--word-clip,100%) 0 0);
-  transition:background-position .12s linear,clip-path .08s linear;
+  opacity:var(--word-reveal,0);
+  transition:opacity .16s linear,background-position .12s linear;
   pointer-events:none;
 }
 @media(prefers-reduced-motion:reduce){
   .scroll-text-reveal .scroll-reveal-word::before{
-    background-position:0% 0%;
+    background-position:50% 50%;
     background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%);
-    clip-path:none;
+    opacity:1;
     transition:none;
   }
 }
-
 
 /* Homepage trip feature: two equal side-by-side destination panels. */
 #destinations .trip-grid{
