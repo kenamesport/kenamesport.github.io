@@ -172,11 +172,9 @@ if (isHomePage) {
         // Let all three words finish their staggered entrance first, then
         // run the gradient reveal automatically. It must not wait for scroll.
         window.setTimeout(() => {
-          const heroWords = heroText.querySelectorAll(".hero-word");
-          heroWords.forEach(word => {
-            word.classList.remove("hero-gradient-active");
-            word.classList.add("hero-gradient-intro");
-          });
+          // Apply one reveal mask to the complete phrase, not three separate
+          // word animations. This creates a single continuous left-to-right swipe.
+          heroText.classList.add("hero-gradient-intro");
         }, 950);
       }
       return;
