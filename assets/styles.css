@@ -3717,7 +3717,7 @@ body.our-founder-page .founder-bio p:first-child{
 }
 .hero h1 .hero-title-text.hero-gradient-intro{
   display:inline-block!important;
-  clip-path:inset(0 100% 0 0)!important;
+  clip-path:inset(0 100% 0 0);
   animation:heroPhraseSwipe 1.55s cubic-bezier(.2,.7,.2,1) forwards!important;
 }
 .hero h1 .hero-title-text.hero-gradient-intro .hero-word{
