@@ -174,8 +174,10 @@ if (isHomePage) {
         window.setTimeout(() => {
           // Apply one reveal mask to the complete phrase, not three separate
           // word animations. This creates a single continuous left-to-right swipe.
+          heroText.classList.remove("hero-gradient-intro");
+          void heroText.offsetWidth;
           heroText.classList.add("hero-gradient-intro");
-        }, 950);
+        }, 1100);
       }
       return;
     }
