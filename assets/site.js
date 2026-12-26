@@ -150,11 +150,16 @@ if (isHomePage) {
     "KENAME FC",
     "COMING SOON"
   ]);
-  const normalize = heading => heading.textContent
-    .replace(/[↗.]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toUpperCase();
+  const normalize = heading => {
+    /* A BR has no textContent of its own; turn it into a real word boundary. */
+    const copy = heading.cloneNode(true);
+    copy.querySelectorAll("br").forEach(br => br.replaceWith(document.createTextNode(" ")));
+    return (copy.innerText || copy.textContent)
+      .replace(/[↗.]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toUpperCase();
+  };
   const targets = [];
   document.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(heading => {
     if (!wanted.has(normalize(heading))) return;
