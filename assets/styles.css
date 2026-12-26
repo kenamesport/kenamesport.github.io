@@ -3764,18 +3764,25 @@ body.our-founder-page .founder-bio p:first-child{
 }
 
 
-/* OUR PARTNERS: paint the terminal S independently so the gradient covers
-   the complete glyph instead of ending at the heading's clipped text edge. */
+/* OUR PARTNERS: give the final S a full-size, opaque gradient paint layer.
+   A 100% background avoids the oversized-gradient crop leaving the glyph
+   looking only partially filled. Extra paint space protects its outer edges. */
 .partners > h2 em .partner-final-s{
-  display:inline-block;
+  position:relative!important;
+  display:inline-block!important;
+  vertical-align:baseline!important;
+  line-height:1.12!important;
+  padding:.025em .075em .075em .015em!important;
+  margin-right:-.075em!important;
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
-  background-image:linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
-  background-size:300% 100%!important;
-  background-position:50% 50%!important;
+  background-color:transparent!important;
+  background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
+  background-size:100% 100%!important;
+  background-position:center center!important;
   background-repeat:no-repeat!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
-  padding-right:.035em;
-  margin-right:-.035em;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
 }
