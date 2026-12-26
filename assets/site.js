@@ -169,17 +169,14 @@ if (isHomePage) {
     if (heading.matches(".hero h1")) {
       const heroText = heading.querySelector(".hero-title-text");
       if (heroText) {
-        // Keep the three staggered words visible in warm ivory briefly.
-        // Then give each word its own clipped gradient layer while driving
-        // all three from the same scroll progress and gradient position.
+        // Let all three words finish their staggered entrance first, then
+        // run the gradient reveal automatically. It must not wait for scroll.
         window.setTimeout(() => {
           const heroWords = heroText.querySelectorAll(".hero-word");
           heroWords.forEach(word => {
-            word.style.setProperty("--reveal-base", "#fdf5b9");
-            word.classList.add("hero-gradient-active");
-            targets.push(word);
+            word.classList.remove("hero-gradient-active");
+            word.classList.add("hero-gradient-intro");
           });
-          requestUpdate();
         }, 950);
       }
       return;
