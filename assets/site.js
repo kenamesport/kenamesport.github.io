@@ -146,10 +146,10 @@ if (isHomePage) {
     let wordIndex = 0;
     nodes.forEach(node => {
       const fragment = document.createDocumentFragment();
-      const parts = node.nodeValue.split(/(\\s+)/);
+      const parts = node.nodeValue.split(/(\s+)/);
       parts.forEach(part => {
         if (!part) return;
-        if (/^\\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
+        if (/^\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
         else {
           const word = document.createElement("span");
           word.className = "scroll-reveal-word";
