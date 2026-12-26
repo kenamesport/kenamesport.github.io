@@ -129,7 +129,7 @@ if (isHomePage) {
 })();
 
 
-/* Targeted scroll-progress text reveal with a continuous 135-degree gradient sweep. */
+/* Heading-wide scroll-progress reveal with one continuous 135-degree gradient sweep. */
 (() => {
   const wanted = new Set([
     "EXPERIENCE HER GAME",
@@ -151,7 +151,6 @@ if (isHomePage) {
     "COMING SOON"
   ]);
   const normalize = heading => {
-    /* A BR has no textContent of its own; turn it into a real word boundary. */
     const copy = heading.cloneNode(true);
     copy.querySelectorAll("br").forEach(br => br.replaceWith(document.createTextNode(" ")));
     return (copy.innerText || copy.textContent)
@@ -160,46 +159,20 @@ if (isHomePage) {
       .trim()
       .toUpperCase();
   };
+  const greyStart = new Set([
+    "WHERE THE GAME TAKES YOU",
+    "OUR FRAMEWORK",
+    "KENAME IN THE NEWS",
+    "WHERE WE'VE BEEN",
+    "OUR PARTNERS"
+  ]);
   const targets = [];
   document.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(heading => {
-    if (!wanted.has(normalize(heading))) return;
-    if (heading.closest(".site-header,.site-footer,.eco-card-copy")) return;
-    if (heading.dataset.scrollRevealReady === "true") return;
-    heading.dataset.scrollRevealReady = "true";
-
-    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
-      acceptNode: node => node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
-    });
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    let wordIndex = 0;
-    nodes.forEach(node => {
-      const fragment = document.createDocumentFragment();
-      node.nodeValue.split(/(\s+)/).forEach(part => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
-        else {
-          const word = document.createElement("span");
-          word.className = "scroll-reveal-word";
-          word.dataset.wordIndex = String(wordIndex++);
-          word.textContent = part;
-          fragment.appendChild(word);
-        }
-      });
-      node.parentNode.replaceChild(fragment, node);
-    });
-    if (wordIndex) {
-      heading.classList.add("scroll-text-reveal");
-      if ([
-        "WHERE THE GAME TAKES YOU",
-        "OUR FRAMEWORK",
-        "KENAME IN THE NEWS",
-        "WHERE WE'VE BEEN",
-        "OUR PARTNERS"
-      ].includes(normalize(heading))) heading.classList.add("scroll-text-reveal-grey-start");
-      heading.dataset.wordCount = String(wordIndex);
-      targets.push(heading);
-    }
+    const label = normalize(heading);
+    if (!wanted.has(label) || heading.closest(".site-header,.site-footer,.eco-card-copy")) return;
+    heading.classList.add("scroll-text-reveal");
+    heading.style.setProperty("--reveal-base", label === "EXPERIENCE HER GAME" ? "#fdf5b9" : greyStart.has(label) ? "#888" : "#fff");
+    targets.push(heading);
   });
   if (!targets.length) return;
 
@@ -212,19 +185,12 @@ if (isHomePage) {
       const rect = heading.getBoundingClientRect();
       const start = viewport * 0.88;
       const finish = viewport * 0.28;
-      const progress = atPageBottom ? 1 : clamp((start - rect.top) / (start - finish));
-      const count = Number(heading.dataset.wordCount || 1);
-      heading.style.setProperty("--heading-width", rect.width + "px");
-      heading.querySelectorAll(".scroll-reveal-word").forEach(word => {
-        const index = Number(word.dataset.wordIndex);
-        const wordRect = word.getBoundingClientRect();
-        const wordProgress = clamp(progress * count - index);
-        word.style.setProperty("--word-progress-pct", (wordProgress * 100).toFixed(2) + "%");
-        word.style.setProperty("--word-offset", (rect.left - wordRect.left) + "px");
-      });
+      const raw = atPageBottom ? 1 : clamp((start - rect.top) / (start - finish));
+      /* Smoothstep removes abrupt acceleration at the beginning and end. */
+      const progress = raw * raw * (3 - 2 * raw);
+      heading.style.setProperty("--reveal-progress", (progress * 100).toFixed(3) + "%");
     });
   };
-
   let ticking = false;
   const requestUpdate = () => {
     if (ticking) return;
