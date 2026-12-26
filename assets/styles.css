@@ -2923,3 +2923,24 @@ h6 span,h6 em,h6 strong,
     linear-gradient(0deg,rgba(1,1,1,.94) 0%,rgba(1,1,1,.44) 55%,rgba(1,1,1,.08) 100%),
     url("https://cdn.filestackcontent.com/rotate=deg:exif/resize=fit:max,width:1920/quality:v:75/compress/cache=expiry:2628000/fallback=file:Xu0gjpvjQiiQvA1XotaF,cache:2628000/Xu0gjpvjQiiQvA1XotaF") !important;
 }
+
+
+/* Final explicit homepage trip backgrounds: keep both image layers above legacy black background rules. */
+#destinations .trip-card.trip-warsaw{
+  background:#010101 linear-gradient(0deg,rgba(1,1,1,.58) 0%,rgba(1,1,1,.22) 55%,rgba(1,1,1,.04) 100%) center/cover no-repeat !important;
+  background-image:
+    linear-gradient(0deg,rgba(1,1,1,.58) 0%,rgba(1,1,1,.22) 55%,rgba(1,1,1,.04) 100%),
+    url("https://cdn.filestackcontent.com/rotate=deg:exif/resize=fit:max,width:1920/quality:v:75/compress/cache=expiry:2628000/fallback=file:Xu0gjpvjQiiQvA1XotaF,cache:2628000/Xu0gjpvjQiiQvA1XotaF") !important;
+  background-position:center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+}
+#destinations .trip-card.trip-brazil{
+  background:#010101 linear-gradient(0deg,rgba(1,1,1,.58) 0%,rgba(1,1,1,.22) 55%,rgba(1,1,1,.04) 100%) center/cover no-repeat !important;
+  background-image:
+    linear-gradient(0deg,rgba(1,1,1,.58) 0%,rgba(1,1,1,.22) 55%,rgba(1,1,1,.04) 100%),
+    url("https://cdn.filestackcontent.com/rotate=deg:exif/resize=fit:max,width:1920/quality:v:75/compress/cache=expiry:2628000/fallback=file:58NAtng2T12oKGDFzlHx,cache:2628000/58NAtng2T12oKGDFzlHx") !important;
+  background-position:center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+}
