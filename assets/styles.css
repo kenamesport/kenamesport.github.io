@@ -3490,3 +3490,17 @@ body.our-founder-page .founder-bio p:first-child{
   -webkit-text-fill-color:transparent!important;
   vertical-align:top;
 }
+
+
+/* Homepage arrival: show the warm-ivory hero phrase before activating
+   its unified scroll-gradient reveal. */
+.hero h1 .hero-title-text{
+  color:#fdf5b9!important;
+  -webkit-text-fill-color:#fdf5b9!important;
+  background:none!important;
+  background-image:none!important;
+}
+.hero h1 .hero-title-text.scroll-text-reveal{
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+}
