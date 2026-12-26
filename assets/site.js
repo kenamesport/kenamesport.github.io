@@ -238,6 +238,20 @@ if (isHomePage) {
       });
       heading.classList.add("word-origin-reveal");
     }
+    // These headings must be painted as one continuous text run. Unwrap
+    // nested <em>/<span> elements so the parent background-clip covers every
+    // word, including THE NEWS, BEEN, and the final S in PARTNERS.
+    if (["KENAME IN THE NEWS","WHERE WE'VE BEEN","OUR PARTNERS"].includes(label)) {
+      const unwrapInline = parent => {
+        [...parent.children].forEach(child => {
+          if (child.tagName === "BR") return;
+          unwrapInline(child);
+          while (child.firstChild) parent.insertBefore(child.firstChild, child);
+          child.remove();
+        });
+      };
+      unwrapInline(heading);
+    }
     heading.classList.add("scroll-text-reveal");
     heading.style.setProperty("--reveal-base",
       label === "EXPERIENCE HER GAME" ? "#fdf5b9" :
