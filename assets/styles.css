@@ -2808,11 +2808,7 @@ h6 span,h6 em,h6 strong,
 }
 
 
-/* Use the actual glyphs for both states, avoiding duplicate overlay fringes. */
-.scroll-text-reveal{background:none!important;background-image:none!important;background-attachment:scroll!important}
-.scroll-text-reveal .scroll-reveal-word{position:relative;display:inline-block;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none;white-space:pre-wrap}
-.scroll-text-reveal .scroll-reveal-word.is-revealed{color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;background-size:100% 100%;background-position:center;-webkit-background-clip:text!important;background-clip:text!important}
-@media(prefers-reduced-motion:reduce){.scroll-text-reveal .scroll-reveal-word{transition:none}}
+/* Legacy scroll-reveal styling removed; see the consolidated rules at the end of this file. */
 /* Homepage trip feature: two equal side-by-side destination panels. */
 #destinations .trip-grid{
   display:grid !important;
@@ -3163,57 +3159,7 @@ img,video{height:auto}
 }
 
 
-/* Keep unrevealed scroll-reveal words white even when legacy global heading gradients target every span. */
-.scroll-text-reveal .scroll-reveal-word:not(.is-revealed){
-  background:none!important;
-  background-image:none!important;
-  background-clip:border-box!important;
-  -webkit-background-clip:border-box!important;
-  background-attachment:scroll!important;
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-.scroll-text-reveal .scroll-reveal-word.is-revealed{
-  background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
-  background-size:100% 100%!important;
-  background-position:center!important;
-  background-attachment:scroll!important;
-  background-clip:text!important;
-  -webkit-background-clip:text!important;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-}
-
-
-/* Smooth, continuous scroll reveal: white text transitions into one shared
-   left-to-right gradient without per-word snapping or gradient resets. */
-.scroll-text-reveal{
-  background:none!important;
-  background-image:none!important;
-  background-attachment:scroll!important;
-}
-.scroll-text-reveal .scroll-reveal-word{
-  position:relative;
-  display:inline-block;
-  white-space:pre-wrap;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-  background-image:
-    linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%),
-    linear-gradient(to right,transparent 0%,transparent var(--word-progress-pct,0%),#fff var(--word-progress-pct,0%),#fff 100%);
-  background-size:var(--heading-width,100%) 100%,100% 100%;
-  background-position:var(--word-offset,0px) 0,0 0;
-  background-repeat:no-repeat;
-  -webkit-background-clip:text!important;
-  background-clip:text!important;
-}
-@media(prefers-reduced-motion:reduce){
-  .scroll-text-reveal .scroll-reveal-word{
-    background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
-    background-size:var(--heading-width,100%) 100%!important;
-    background-position:var(--word-offset,0px) 0!important;
-  }
-}
+/* Legacy scroll-reveal overrides removed; see consolidated rules below. */
 
 
 /* Footer section headings: WHO WE ARE, OUR FRAMEWORK, and SHOP. */
@@ -3237,7 +3183,10 @@ img,video{height:auto}
 }
 
 
-/* Explicit final styling for the named scroll-progress headings. */
+/* Consolidated scroll-progress reveal.
+   White is the unfilled text; the diagonal gradient is uncovered from left to right.
+   Both layers are clipped to the glyphs, and the gradient is positioned against
+   the full heading so it flows continuously across word boundaries. */
 .scroll-text-reveal{
   background:none!important;
   background-image:none!important;
@@ -3249,12 +3198,19 @@ img,video{height:auto}
   white-space:pre-wrap;
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
-  /* White is the top layer; its transparent portion reveals the gradient beneath. */
   background-image:
-    linear-gradient(to right,transparent 0%,transparent var(--word-progress-pct,0%),#fff var(--word-progress-pct,0%),#fff 100%),
+    linear-gradient(to right,
+      transparent 0%,
+      transparent var(--word-progress-pct,0%),
+      #fff var(--word-progress-pct,0%),
+      #fff 100%),
     linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
-  background-size:100% 100%,var(--heading-width,100%) 100%!important;
-  background-position:0 0,var(--word-offset,0px) 0!important;
+  background-size:
+    100% 100%,
+    var(--heading-width,100%) 100%!important;
+  background-position:
+    0 0,
+    var(--word-offset,0px) 0!important;
   background-repeat:no-repeat!important;
   background-attachment:scroll!important;
   -webkit-background-clip:text!important;
@@ -3262,7 +3218,8 @@ img,video{height:auto}
 }
 @media(prefers-reduced-motion:reduce){
   .scroll-text-reveal .scroll-reveal-word{
-    background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
+    background-image:
+      linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
     background-size:var(--heading-width,100%) 100%!important;
     background-position:var(--word-offset,0px) 0!important;
   }
