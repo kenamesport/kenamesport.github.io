@@ -3407,7 +3407,7 @@ body.our-founder-page .founder-profile{
 body.our-founder-page .founder-portrait{
   position:relative;
   isolation:isolate;
-  width:min(100%,760px)!important;
+  width:min(100%,460px)!important;
   margin:0 auto!important;
   overflow:hidden;
   border-radius:22px;
