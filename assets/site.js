@@ -181,6 +181,7 @@ if (isHomePage) {
         const index = Number(word.dataset.wordIndex);
         const wordProgress = Math.max(0, Math.min(1, (progress * count - index) / 0.85));
         word.style.setProperty("--word-reveal", String(wordProgress));
+        word.style.setProperty("--word-position", `${(1 - wordProgress) * 100}%`);
       });
     });
   };
