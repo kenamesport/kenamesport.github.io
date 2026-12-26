@@ -2995,3 +2995,82 @@ h6 span,h6 em,h6 strong,
 @media(prefers-reduced-motion:reduce){
   #destinations .trip-card .trip-card-shade{transition:none}
 }
+
+
+/* Final navigation refinement: retain the scroll frosted-glass treatment,
+   remove the resting black tab behind the links, and flatten dropdowns. */
+.site-header,
+.site-header:not(.scrolled){
+  background:transparent !important;
+  background-color:transparent !important;
+  transition:background-color .22s ease,backdrop-filter .22s ease;
+}
+.site-header .nav,
+.site-header .nav-link,
+.site-header .nav-dropdown-toggle{
+  background:transparent !important;
+  background-color:transparent !important;
+}
+.site-header.scrolled{
+  background:rgba(1,1,1,.42) !important;
+  background-color:rgba(1,1,1,.42) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(135%) !important;
+  backdrop-filter:blur(16px) saturate(135%) !important;
+}
+.site-header:hover,
+.site-header.scrolled:hover{
+  background:#010101 !important;
+  background-color:#010101 !important;
+  -webkit-backdrop-filter:blur(16px) saturate(135%) !important;
+  backdrop-filter:blur(16px) saturate(135%) !important;
+}
+
+/* Low-profile dropdown surface: subtle glass, no raised/plastic treatment. */
+.site-header .dropdown-menu{
+  background:rgba(1,1,1,.84) !important;
+  background-color:rgba(1,1,1,.84) !important;
+  border:0 !important;
+  border-radius:8px !important;
+  box-shadow:0 8px 20px rgba(0,0,0,.16) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(125%) !important;
+  backdrop-filter:blur(14px) saturate(125%) !important;
+  padding:8px !important;
+}
+.site-header .dropdown-menu a{
+  display:block;
+  color:#fff !important;
+  background:transparent !important;
+  background-color:transparent !important;
+  border:0 !important;
+  border-radius:3px !important;
+  box-shadow:none !important;
+  outline:0 !important;
+  transform:none !important;
+  transition:color .16s ease !important;
+}
+.site-header .dropdown-menu a:hover,
+.site-header .dropdown-menu a:focus,
+.site-header .dropdown-menu a:focus-visible,
+.site-header .dropdown-menu a:active{
+  color:#FFF000 !important;
+  background:transparent !important;
+  background-color:transparent !important;
+  box-shadow:none !important;
+  outline:0 !important;
+  transform:none !important;
+}
+@media(max-width:900px){
+  .site-header .nav{background:transparent !important}
+  .site-header:hover .nav,
+  .site-header.scrolled:hover .nav{
+    background:#010101 !important;
+    background-color:#010101 !important;
+  }
+  .site-header .dropdown-menu{
+    background:rgba(1,1,1,.84) !important;
+    background-color:rgba(1,1,1,.84) !important;
+    border:0 !important;
+    border-radius:8px !important;
+    box-shadow:none !important;
+  }
+}
