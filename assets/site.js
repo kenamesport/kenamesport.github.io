@@ -221,12 +221,12 @@ if (isHomePage) {
       const textNodes = [];
       while (walker.nextNode()) textNodes.push(walker.currentNode);
       textNodes.forEach(node => {
-        const parts = node.nodeValue.split(/(\s+)/);
+        const parts = node.nodeValue.split(/(\\s+)/);
         if (!parts.some(part => part.trim())) return;
         const fragment = document.createDocumentFragment();
         parts.forEach(part => {
           if (!part) return;
-          if (/^\s+$/.test(part)) {
+          if (/^\\s+$/.test(part)) {
             fragment.appendChild(document.createTextNode(part));
           } else {
             const word = document.createElement("span");
