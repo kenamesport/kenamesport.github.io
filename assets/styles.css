@@ -3214,3 +3214,9 @@ img,video{height:auto}
     background-position:var(--word-offset,0px) 0!important;
   }
 }
+
+
+/* Footer section headings: WHO WE ARE, OUR FRAMEWORK, and SHOP. */
+.site-footer .footer-col h4{
+  color:#fff000!important;
+}
