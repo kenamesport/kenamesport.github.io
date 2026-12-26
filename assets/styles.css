@@ -3294,6 +3294,8 @@ img,video{height:auto}
    The base-color mask retreats from left to right as the gradient itself moves
    across the full 300%-wide clipped text background. */
 .scroll-text-reveal{
+  width:fit-content!important;
+  max-width:100%;
   --reveal-progress:0%;
   --reveal-base:#fff;
   --gradient-position:0%;
