@@ -3563,6 +3563,15 @@ body.our-founder-page .founder-bio p:first-child{
 }
 
 
+/* Give HER's final glyph a little extra paint room. The tightly tracked
+   Manrope display lettering can otherwise clip the right edge of the R when
+   the word is rendered as its own inline-block gradient layer. */
+.hero h1 .hero-title-text .hero-word:nth-of-type(2){
+  padding-right:.12em;
+  margin-right:-.12em;
+  overflow:visible;
+}
+
 /* Keep the hero phrase visible: apply the reveal to each word, not its
    wrapper, so every glyph has its own clipped gradient layer. The JS gives
    all three words identical progress and gradient-position values. */
