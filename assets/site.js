@@ -135,7 +135,7 @@ if (isHomePage) {
   const headings = document.querySelectorAll("h1,h2,h3,h4,h5,h6,.event-gallery-heading");
   const targets = [];
   headings.forEach(heading => {
-    if (heading.closest(".content-card,#destinations .trip-card")) return;
+    if (heading.closest(".content-card,#destinations .trip-card,.eco-card-copy,.news-editorial-card,.been-copy,.media-feature-card,.site-header,.site-footer")) return;
     if (heading.dataset.scrollRevealReady) return;
     heading.dataset.scrollRevealReady = "true";
     const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
