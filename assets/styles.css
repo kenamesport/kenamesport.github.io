@@ -3098,3 +3098,108 @@ h6 span,h6 em,h6 strong,
     border-radius:8px !important;
   }
 }
+
+
+/* Mobile compatibility hardening: keep layouts within the viewport and
+   make navigation, forms, media and long-form content comfortable to use. */
+html{max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip}
+main,main>section,.section,.content-wrap,.section-pad{min-width:0}
+img,video,iframe,svg{max-width:100%}
+img,video{height:auto}
+.grid,.trip-grid,.content-grid,.news-grid,.ecosystem-grid,.video-grid,
+.footer-main,.vision-section,.behind-name-layout,.founder-profile,
+.wfms-feature,.contact-band-inner,.form-grid,.wetravel-embed-grid,
+.wetravel-trip-grid{min-width:0}
+.grid>* ,.trip-grid>*,.content-grid>*,.news-grid>*,.ecosystem-grid>*,
+.video-grid>*,.footer-main>*,.vision-section>*,.behind-name-layout>*,
+.founder-profile>*,.wfms-feature>*,.contact-band-inner>*,.form-grid>*{
+  min-width:0;
+}
+@media(max-width:900px){
+  .site-header{max-width:100%;min-height:64px}
+  .menu-toggle{width:44px;min-width:44px;height:44px;align-items:center;justify-content:center}
+  .nav{max-width:100%;max-height:calc(100svh - 64px);overflow-y:auto;overscroll-behavior:contain}
+  .nav-link,.nav-dropdown-toggle,.dropdown-menu a{min-height:44px}
+  .page-hero{padding:145px clamp(22px,5vw,42px) 58px}
+  .content-wrap{padding:58px clamp(22px,5vw,42px)}
+  .contact-band{padding:58px clamp(22px,5vw,42px)}
+  .contact-band-inner{width:100%;min-width:0}
+  .contact-inquiry-form{width:100%;min-width:0}
+  .wetravel-trip-iframe{width:100%;max-width:100%}
+}
+@media(max-width:680px){
+  .hero{height:88svh;min-height:560px;max-height:820px}
+  .hero-content{max-width:calc(100% - 48px)}
+  .hero h1{font-size:clamp(54px,14.5vw,86px);overflow-wrap:normal}
+  .section-pad{padding:64px 20px}
+  .section-heading{margin-bottom:28px}
+  .section-heading h2,.partners h2{font-size:clamp(36px,10vw,58px)}
+  .statement-section{padding:72px 22px}
+  .statement-section p:not(.eyebrow){font-size:15px}
+  .trip-grid,.content-grid,.form-grid,.contact-band-inner,
+  .vision-section,.behind-name-layout,.founder-profile,.wfms-feature{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .trip-card{min-width:0}
+  .page-hero{padding:132px 20px 48px}
+  .page-hero h1{font-size:clamp(42px,12vw,72px);overflow-wrap:anywhere}
+  .page-intro{font-size:16px;line-height:1.6}
+  .content-wrap{padding:48px 20px}
+  .content-wrap h2{font-size:clamp(32px,9vw,48px)}
+  .content-card{padding:23px 20px}
+  .contact-band{padding:54px 20px}
+  .contact-band h2{font-size:clamp(34px,9vw,52px)}
+  .contact-inquiry-form{padding:20px 16px}
+  .form-grid{grid-template-columns:minmax(0,1fr)!important}
+  .field,.field input,.field select,.field textarea,.field button{width:100%;min-width:0}
+  .field input,.field select,.field textarea{font-size:16px}
+  .field.full{grid-column:auto}
+  .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-bottom{gap:14px;line-height:1.7}
+  .footer-bottom>span:last-child{display:flex;flex-wrap:wrap;gap:12px}
+  .footer-bottom a{margin:0}
+  .media-buttons{gap:10px}
+  .media-buttons .button{max-width:100%}
+  .wetravel-embed-grid,.wetravel-trip-grid{grid-template-columns:minmax(0,1fr)!important}
+  .wetravel-trip{min-width:0}
+  .wetravel-trip-iframe{height:min(76svh,720px);min-height:520px}
+  .event-overlay-panel{width:100%;max-width:100%}
+  .event-gallery{max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory}
+  .event-gallery figure{scroll-snap-align:start}
+  .been-track{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .been-card{scroll-snap-align:start}
+  .partner-logos{flex-wrap:wrap;gap:26px}
+  .partner-logos img{max-width:min(42vw,180px);height:auto;object-fit:contain}
+}
+@media(max-width:420px){
+  .site-header{padding:12px 14px}
+  .site-header .brand-word{font-size:19px}
+  .site-header .brand-logo{width:72px;max-height:54px}
+  .header-actions{margin-right:6px}
+  .nav-cart{width:36px;height:36px}
+  .hero{min-height:520px}
+  .hero-content{margin-left:20px}
+  .hero h1{font-size:clamp(48px,14vw,68px)}
+  .scroll-cue{left:20px;font-size:9px}
+  .section-pad{padding-left:16px;padding-right:16px}
+  .page-hero,.content-wrap,.contact-band{padding-left:16px;padding-right:16px}
+  .footer-main{column-gap:14px}
+  .footer-col a{overflow-wrap:anywhere}
+  .video-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(hover:none){
+  .site-header:hover,.site-header.scrolled:hover{
+    background:transparent!important;
+    background-color:transparent!important;
+  }
+  .site-header:hover .nav,.site-header.scrolled:hover .nav{
+    background:transparent!important;
+    background-color:transparent!important;
+  }
+  .site-header .nav.open{
+    background:#010101!important;
+    background-color:#010101!important;
+  }
+  #destinations .trip-card .trip-card-shade{opacity:1}
+}
