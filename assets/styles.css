@@ -906,6 +906,36 @@
 }
 
 
+/* Our Founder page: a continuous black canvas with white copy. */
+body.our-founder-page{
+  background:#010101!important;
+  background-color:#010101!important;
+  color:#fff!important;
+}
+body.our-founder-page main,
+body.our-founder-page main > section,
+body.our-founder-page .page-hero,
+body.our-founder-page .founder-profile{
+  background:#010101!important;
+  background-color:#010101!important;
+  color:#fff!important;
+}
+body.our-founder-page .founder-profile p{
+  color:#fff!important;
+}
+body.our-founder-page .founder-portrait{
+  background:#010101!important;
+  box-shadow:none!important;
+}
+.our-founder-page .page-hero h1 .founder-our{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:none!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+}
+
 /* Our Vision title: keep the first word solid white; only VISION is animated. */
 .vision-section h1 .vision-our{
   color:#fff!important;
