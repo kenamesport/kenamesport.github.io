@@ -2975,3 +2975,23 @@ h6 span,h6 em,h6 strong,
   position:relative;
   z-index:2;
 }
+
+/* Homepage travel cards: reveal the dark photo gradient only on hover,
+   matching OUR FRAMEWORK and KENAME IN THE NEWS. */
+#destinations .trip-card .trip-card-shade{
+  background:linear-gradient(
+    180deg,
+    rgba(10,6,18,.12) 0%,
+    rgba(10,6,18,.22) 38%,
+    rgba(10,6,18,.88) 100%
+  ) !important;
+  opacity:0;
+  transition:opacity .28s ease;
+}
+#destinations .trip-card:hover .trip-card-shade,
+#destinations .trip-card:focus-within .trip-card-shade{
+  opacity:1;
+}
+@media(prefers-reduced-motion:reduce){
+  #destinations .trip-card .trip-card-shade{transition:none}
+}
