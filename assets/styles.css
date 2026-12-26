@@ -3815,3 +3815,10 @@ body.our-founder-page .founder-bio p:first-child{
     background-position:50% 50%!important;
   }
 }
+
+
+/* Keep the OUR PARTNERS heading on the same live scroll-driven gradient as
+   the other headings; the final S is now part of the same text run. */
+.partners > h2.scroll-text-reveal{
+  background-position:0 0,var(--gradient-position,0%) 50%!important;
+}
