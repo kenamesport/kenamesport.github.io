@@ -176,7 +176,7 @@ if (isHomePage) {
           const heroWords = heroText.querySelectorAll(".hero-word");
           heroWords.forEach(word => {
             word.style.setProperty("--reveal-base", "#fdf5b9");
-            word.classList.add("scroll-text-reveal");
+            word.classList.add("hero-gradient-active");
             targets.push(word);
           });
           requestUpdate();
