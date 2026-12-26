@@ -3572,6 +3572,19 @@ body.our-founder-page .founder-bio p:first-child{
   overflow:visible;
 }
 
+/* Correct HER's clipped final glyph at the source: relax the extreme
+   display tracking on this word and keep its paint box clear of clipping. */
+.hero h1,
+.hero h1 .hero-title-text,
+.hero h1 .hero-title-text .hero-word:nth-of-type(2){
+  overflow:visible!important;
+}
+.hero h1 .hero-title-text .hero-word:nth-of-type(2){
+  letter-spacing:-.025em!important;
+  padding-right:.18em!important;
+  margin-right:-.18em!important;
+}
+
 /* Keep the hero phrase visible: apply the reveal to each word, not its
    wrapper, so every glyph has its own clipped gradient layer. The JS gives
    all three words identical progress and gradient-position values. */
