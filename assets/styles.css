@@ -3624,32 +3624,35 @@ body.our-founder-page .founder-bio p:first-child{
 
 
 
-/* After EXPERIENCE, HER and GAME finish flowing in, reveal the full hero
-   gradient automatically. The ivory mask retracts while the gradient sweeps
-   across all three words together, without requiring the visitor to scroll. */
+/* After EXPERIENCE, HER and GAME finish flowing in, reveal a radial
+   gradient from the center (50% 50%) outward. EXPERIENCE keeps the existing
+   pink, yellow and orange palette, but uses closer, softer tonal steps. */
 .hero h1 .hero-title-text .hero-word.hero-gradient-intro{
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
   background-color:transparent!important;
-  background-image:
-    linear-gradient(to right,#fdf5b9 0%,#fdf5b9 100%),
-    linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
-  background-size:100% 100%,300% 100%!important;
-  background-position:0 0,0% 50%!important;
+  background-image:radial-gradient(circle at 50% 50%,#f960eb 0%,#fff741 48%,#ff854d 100%)!important;
   background-repeat:no-repeat!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
+  clip-path:circle(0% at 50% 50%);
   animation:heroGradientIntro 1.35s cubic-bezier(.2,.7,.2,1) forwards!important;
 }
+.hero h1 .hero-title-text .hero-word.hero-gradient-intro:first-child{
+  background-image:radial-gradient(circle at 50% 50%,
+    #f960eb 0%,
+    #e985df 24%,
+    #eeb0d0 48%,
+    #f5c59a 72%,
+    #ff854d 100%)!important;
+}
 @keyframes heroGradientIntro{
-  0%{background-size:100% 100%,300% 100%;background-position:0 0,0% 50%}
-  100%{background-size:0% 100%,300% 100%;background-position:0 0,100% 50%}
+  0%{clip-path:circle(0% at 50% 50%)}
+  100%{clip-path:circle(100% at 50% 50%)}
 }
 @media(prefers-reduced-motion:reduce){
   .hero h1 .hero-title-text .hero-word.hero-gradient-intro{
-    background-image:linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
-    background-size:300% 100%!important;
-    background-position:50% 50%!important;
+    clip-path:none!important;
     animation:none!important;
   }
 }
