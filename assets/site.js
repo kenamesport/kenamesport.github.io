@@ -130,8 +130,7 @@ if (isHomePage) {
 
 
 /* Scroll-synced full-word gradient reveal.
-   Each word receives the complete gradient; scroll progress changes its opacity,
-   never a clipping edge through the letters. */
+   Words reveal one at a time and each switches to a complete, opaque gradient. */
 (() => {
   const headings = document.querySelectorAll("h1,h2,h3,h4,h5,h6,.event-gallery-heading");
   const targets = [];
@@ -147,12 +146,11 @@ if (isHomePage) {
     let wordIndex = 0;
     nodes.forEach(node => {
       const fragment = document.createDocumentFragment();
-      const parts = node.nodeValue.split(/(\s+)/);
+      const parts = node.nodeValue.split(/(\\s+)/);
       parts.forEach(part => {
         if (!part) return;
-        if (/^\s+$/.test(part)) {
-          fragment.appendChild(document.createTextNode(part));
-        } else {
+        if (/^\\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
+        else {
           const word = document.createElement("span");
           word.className = "scroll-reveal-word";
           word.dataset.wordIndex = String(wordIndex++);
@@ -169,7 +167,6 @@ if (isHomePage) {
       targets.push(heading);
     }
   });
-
   if (!targets.length) return;
   const update = () => {
     const viewport = window.innerHeight || document.documentElement.clientHeight;
@@ -183,9 +180,8 @@ if (isHomePage) {
       const count = Number(heading.dataset.wordCount || 1);
       heading.querySelectorAll(".scroll-reveal-word").forEach(word => {
         const index = Number(word.dataset.wordIndex);
-        const wordProgress = Math.max(0, Math.min(1, (progress * count - index) / 0.85));
-        word.style.setProperty("--word-reveal", String(wordProgress));
-        word.style.setProperty("--word-position", `${(1 - wordProgress) * 100}%`);
+        const fullyRevealed = progress * count >= index + 0.55;
+        word.style.setProperty("--word-reveal", fullyRevealed ? "1" : "0");
       });
     });
   };
