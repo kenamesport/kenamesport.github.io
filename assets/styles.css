@@ -2828,15 +2828,24 @@ h6 span,h6 em,h6 strong,
 .scroll-text-reveal .scroll-reveal-word::before{
   content:attr(data-text);
   position:absolute;
-  inset:0;
+  top:0;
+  bottom:0;
+  left:-.12em;
+  right:-.12em;
   display:block;
-  width:100%;
+  width:auto;
   height:100%;
   overflow:visible;
-  white-space:pre-wrap;
+  white-space:pre;
   font:inherit;
+  font-kerning:inherit;
+  font-feature-settings:inherit;
+  font-variant:inherit;
   line-height:inherit;
   letter-spacing:inherit;
+  word-spacing:inherit;
+  text-transform:inherit;
+  text-rendering:inherit;
   background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%);
   background-size:100% 100%;
   background-position:center;
