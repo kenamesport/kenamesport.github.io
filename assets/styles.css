@@ -2820,7 +2820,7 @@ h6 span,h6 em,h6 strong,
   display:inline;
   background-image:linear-gradient(90deg,#77717e 0%,#fff41f 24%,#f960eb 52%,#ff854d 78%,#fff41f 100%);
   background-size:400% 100%;
-  background-position:calc((1 - var(--word-reveal,0)) * 100%) 0%;
+  background-position:var(--word-position,100%) 0%;
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
