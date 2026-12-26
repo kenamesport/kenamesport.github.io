@@ -3220,3 +3220,11 @@ img,video{height:auto}
 .site-footer .footer-col h4{
   color:#fff000!important;
 }
+
+
+/* Enlarge the Guyway logo to visually match WeTravel while keeping its centered position. */
+.partners .partner-logos-real img:first-child{
+  width:min(283px,40vw);
+  height:111px;
+  max-width:min(56vw,240px);
+}
