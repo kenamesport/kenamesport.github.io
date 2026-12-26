@@ -169,9 +169,14 @@ if (isHomePage) {
     if (heading.matches(".hero h1")) {
       const heroText = heading.querySelector(".hero-title-text");
       if (heroText) {
-        heroText.classList.add("scroll-text-reveal");
-        heroText.style.setProperty("--reveal-base", "#fdf5b9");
-        targets.push(heroText);
+        // Let the warm-ivory base colour register briefly on arrival,
+        // then activate the shared scroll-driven gradient for the whole phrase.
+        window.setTimeout(() => {
+          heroText.classList.add("scroll-text-reveal");
+          heroText.style.setProperty("--reveal-base", "#fdf5b9");
+          targets.push(heroText);
+          requestUpdate();
+        }, 950);
       }
       return;
     }
