@@ -3249,11 +3249,12 @@ img,video{height:auto}
   white-space:pre-wrap;
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
+  /* White is the top layer; its transparent portion reveals the gradient beneath. */
   background-image:
-    linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%),
-    linear-gradient(to right,transparent 0%,transparent var(--word-progress-pct,0%),#fff var(--word-progress-pct,0%),#fff 100%)!important;
-  background-size:var(--heading-width,100%) 100%,100% 100%!important;
-  background-position:var(--word-offset,0px) 0,0 0!important;
+    linear-gradient(to right,transparent 0%,transparent var(--word-progress-pct,0%),#fff var(--word-progress-pct,0%),#fff 100%),
+    linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
+  background-size:100% 100%,var(--heading-width,100%) 100%!important;
+  background-position:0 0,var(--word-offset,0px) 0!important;
   background-repeat:no-repeat!important;
   background-attachment:scroll!important;
   -webkit-background-clip:text!important;
