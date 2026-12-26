@@ -129,7 +129,7 @@ if (isHomePage) {
 })();
 
 
-/* Heading-wide scroll-progress reveal with one continuous 135-degree gradient sweep. */
+/* Scroll-linked gradient position: progress is reversible and freezes when scrolling stops. */
 (() => {
   const wanted = new Set([
     "EXPERIENCE HER GAME",
@@ -159,19 +159,13 @@ if (isHomePage) {
       .trim()
       .toUpperCase();
   };
-  const greyStart = new Set([
-    "WHERE THE GAME TAKES YOU",
-    "OUR FRAMEWORK",
-    "KENAME IN THE NEWS",
-    "WHERE WE'VE BEEN",
-    "OUR PARTNERS"
-  ]);
   const targets = [];
   document.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(heading => {
     const label = normalize(heading);
     if (!wanted.has(label) || heading.closest(".site-header,.site-footer,.eco-card-copy")) return;
     heading.classList.add("scroll-text-reveal");
-    heading.style.setProperty("--reveal-base", label === "EXPERIENCE HER GAME" ? "#fdf5b9" : greyStart.has(label) ? "#888" : "#fff");
+    heading.style.setProperty("--reveal-base", label === "EXPERIENCE HER GAME" ? "#fdf5b9" :
+      ["WHERE THE GAME TAKES YOU","OUR FRAMEWORK","KENAME IN THE NEWS","WHERE WE'VE BEEN","OUR PARTNERS"].includes(label) ? "#888" : "#fff");
     targets.push(heading);
   });
   if (!targets.length) return;
@@ -179,16 +173,12 @@ if (isHomePage) {
   const clamp = value => Math.max(0, Math.min(1, value));
   const update = () => {
     const viewport = window.innerHeight || document.documentElement.clientHeight;
-    const pageHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-    const atPageBottom = window.scrollY + viewport >= pageHeight - 8;
     targets.forEach(heading => {
       const rect = heading.getBoundingClientRect();
       const start = viewport * 0.88;
       const finish = viewport * 0.28;
-      const raw = atPageBottom ? 1 : clamp((start - rect.top) / (start - finish));
-      /* Smoothstep removes abrupt acceleration at the beginning and end. */
-      const progress = raw * raw * (3 - 2 * raw);
-      heading.style.setProperty("--reveal-progress", (progress * 100).toFixed(3) + "%");
+      const progress = clamp((start - rect.top) / (start - finish));
+      heading.style.setProperty("--gradient-position", (progress * 100).toFixed(2) + "%");
     });
   };
   let ticking = false;
