@@ -129,14 +129,39 @@ if (isHomePage) {
 })();
 
 
-/* Smooth scroll-progress text reveal with one continuous gradient per heading. */
+/* Targeted scroll-progress text reveal with a continuous 135-degree gradient sweep. */
 (() => {
-  const headings = document.querySelectorAll("h1,h2,h3,h4,h5,h6,.event-gallery-heading");
+  const wanted = new Set([
+    "EXPERIENCE HER GAME",
+    "WHERE THE GAME TAKES YOU",
+    "HER GAME IS THE BEGINNING",
+    "OUR FRAMEWORK",
+    "KENAME IN THE NEWS",
+    "WHERE WE'VE BEEN",
+    "OUR PARTNERS",
+    "LET'S BUILD SOMETHING TOGETHER",
+    "OUR VISION",
+    "BEHIND THE NAME",
+    "MEET THE FOUNDER",
+    "MATCHDAY",
+    "TRAVEL",
+    "MEDIA",
+    "CONSULTING",
+    "KENAME FC",
+    "COMING SOON"
+  ]);
+  const normalize = heading => heading.textContent
+    .replace(/[↗.]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toUpperCase();
   const targets = [];
-  headings.forEach(heading => {
-    if (heading.closest(".content-card,#destinations .trip-card,.eco-card-copy,.news-editorial-card,.been-copy,.media-feature-card,.site-header,.site-footer")) return;
-    if (heading.dataset.scrollRevealReady) return;
+  document.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(heading => {
+    if (!wanted.has(normalize(heading))) return;
+    if (heading.closest(".site-header,.site-footer")) return;
+    if (heading.dataset.scrollRevealReady === "true") return;
     heading.dataset.scrollRevealReady = "true";
+
     const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
       acceptNode: node => node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
     });
@@ -169,21 +194,21 @@ if (isHomePage) {
   const clamp = value => Math.max(0, Math.min(1, value));
   const update = () => {
     const viewport = window.innerHeight || document.documentElement.clientHeight;
-    const documentHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-    const atPageBottom = window.scrollY + viewport >= documentHeight - 8;
+    const pageHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    const atPageBottom = window.scrollY + viewport >= pageHeight - 8;
     targets.forEach(heading => {
-      const headingRect = heading.getBoundingClientRect();
+      const rect = heading.getBoundingClientRect();
       const start = viewport * 0.88;
       const finish = viewport * 0.28;
-      const progress = atPageBottom ? 1 : clamp((start - headingRect.top) / (start - finish));
+      const progress = atPageBottom ? 1 : clamp((start - rect.top) / (start - finish));
       const count = Number(heading.dataset.wordCount || 1);
-      heading.style.setProperty("--heading-width", headingRect.width + "px");
+      heading.style.setProperty("--heading-width", rect.width + "px");
       heading.querySelectorAll(".scroll-reveal-word").forEach(word => {
         const index = Number(word.dataset.wordIndex);
         const wordRect = word.getBoundingClientRect();
         const wordProgress = clamp(progress * count - index);
         word.style.setProperty("--word-progress-pct", (wordProgress * 100).toFixed(2) + "%");
-        word.style.setProperty("--word-offset", (headingRect.left - wordRect.left) + "px");
+        word.style.setProperty("--word-offset", (rect.left - wordRect.left) + "px");
       });
     });
   };
