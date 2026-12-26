@@ -3788,16 +3788,15 @@ body.our-founder-page .founder-bio p:first-child{
 }
 
 
-/* Homepage hero: reveal the pink-yellow-orange gradient vertically.
-   The ivory mask retreats from the top down as scroll progress increases;
-   the gradient itself sweeps horizontally with the same reversible progress. */
+/* Homepage hero: scroll-progress reveal and gradient sweep move left to right.
+   The separate heroWordArrival animation above makes the words descend into place. */
 .hero h1 .hero-title-text.hero-scroll-progress .hero-word.hero-gradient-active{
   display:inline-block!important;
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
   background-color:transparent!important;
   background-image:
-    linear-gradient(to bottom,
+    linear-gradient(to right,
       transparent 0%,
       transparent var(--reveal-progress,0%),
       #fdf5b9 var(--reveal-progress,0%),
