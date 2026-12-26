@@ -158,7 +158,7 @@ if (isHomePage) {
   const targets = [];
   document.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(heading => {
     if (!wanted.has(normalize(heading))) return;
-    if (heading.closest(".site-header,.site-footer")) return;
+    if (heading.closest(".site-header,.site-footer,.eco-card-copy")) return;
     if (heading.dataset.scrollRevealReady === "true") return;
     heading.dataset.scrollRevealReady = "true";
 
