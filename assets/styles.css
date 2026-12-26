@@ -3756,3 +3756,9 @@ body.our-founder-page .founder-bio p:first-child{
 .partners > h2 em{
   overflow:visible!important;
 }
+
+
+/* Center the OUR PARTNERS gradient fill on the heading itself. */
+.partners h2.scroll-text-reveal{
+  background-position:0 0,50% 50%!important;
+}
