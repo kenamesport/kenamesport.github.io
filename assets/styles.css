@@ -2830,8 +2830,8 @@ h6 span,h6 em,h6 strong,
   position:absolute;
   top:0;
   bottom:0;
-  left:-.12em;
-  right:-.12em;
+  left:0;
+  right:0;
   display:block;
   width:auto;
   height:100%;
