@@ -129,8 +129,7 @@ if (isHomePage) {
 })();
 
 
-/* Scroll-synced full-word gradient reveal.
-   Words reveal one at a time and each switches to a complete, opaque gradient. */
+/* Smooth scroll-progress text reveal with one continuous gradient per heading. */
 (() => {
   const headings = document.querySelectorAll("h1,h2,h3,h4,h5,h6,.event-gallery-heading");
   const targets = [];
@@ -146,16 +145,14 @@ if (isHomePage) {
     let wordIndex = 0;
     nodes.forEach(node => {
       const fragment = document.createDocumentFragment();
-      const parts = node.nodeValue.split(/(\s+)/);
-      parts.forEach(part => {
+      node.nodeValue.split(/(\\s+)/).forEach(part => {
         if (!part) return;
-        if (/^\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
+        if (/^\\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
         else {
           const word = document.createElement("span");
           word.className = "scroll-reveal-word";
           word.dataset.wordIndex = String(wordIndex++);
           word.textContent = part;
-          word.dataset.text = part;
           fragment.appendChild(word);
         }
       });
@@ -168,30 +165,41 @@ if (isHomePage) {
     }
   });
   if (!targets.length) return;
+
+  const clamp = value => Math.max(0, Math.min(1, value));
   const update = () => {
     const viewport = window.innerHeight || document.documentElement.clientHeight;
     const documentHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     const atPageBottom = window.scrollY + viewport >= documentHeight - 8;
     targets.forEach(heading => {
-      const rect = heading.getBoundingClientRect();
+      const headingRect = heading.getBoundingClientRect();
       const start = viewport * 0.88;
       const finish = viewport * 0.28;
-      const progress = atPageBottom ? 1 : Math.max(0, Math.min(1, (start - rect.top) / (start - finish)));
+      const progress = atPageBottom ? 1 : clamp((start - headingRect.top) / (start - finish));
       const count = Number(heading.dataset.wordCount || 1);
+      heading.style.setProperty("--heading-width", headingRect.width + "px");
       heading.querySelectorAll(".scroll-reveal-word").forEach(word => {
         const index = Number(word.dataset.wordIndex);
-        const fullyRevealed = progress * count >= index + 0.55;
-        word.classList.toggle("is-revealed", fullyRevealed);
+        const wordRect = word.getBoundingClientRect();
+        const wordProgress = clamp(progress * count - index);
+        word.style.setProperty("--word-progress", wordProgress.toFixed(4));
+        word.style.setProperty("--word-offset", (wordRect.left - headingRect.left) + "px");
       });
     });
   };
+
   let ticking = false;
   const requestUpdate = () => {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => { update(); ticking = false; });
+    requestAnimationFrame(() => {
+      update();
+      ticking = false;
+    });
   };
   addEventListener("scroll", requestUpdate, { passive: true });
   addEventListener("resize", requestUpdate, { passive: true });
-  update();
+  addEventListener("load", requestUpdate, { passive: true });
+  document.fonts?.ready?.then(requestUpdate);
+  requestUpdate();
 })();
