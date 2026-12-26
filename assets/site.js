@@ -183,6 +183,7 @@ if (isHomePage) {
         const wordProgress = Math.max(0, Math.min(1, (progress * count - index) / 0.85));
         word.style.setProperty("--word-reveal", String(wordProgress));
         word.style.setProperty("--word-position", `${(1 - wordProgress) * 100}%`);
+        word.style.setProperty("--word-clip", `${(1 - wordProgress) * 100}%`);
       });
     });
   };
