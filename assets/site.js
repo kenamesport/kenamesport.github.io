@@ -190,6 +190,13 @@ if (isHomePage) {
     });
     if (wordIndex) {
       heading.classList.add("scroll-text-reveal");
+      if ([
+        "WHERE THE GAME TAKES YOU",
+        "OUR FRAMEWORK",
+        "KENAME IN THE NEWS",
+        "WHERE WE'VE BEEN",
+        "OUR PARTNERS"
+      ].includes(normalize(heading))) heading.classList.add("scroll-text-reveal-grey-start");
       heading.dataset.wordCount = String(wordIndex);
       targets.push(heading);
     }
