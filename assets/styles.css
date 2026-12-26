@@ -2807,8 +2807,9 @@ h6 span,h6 em,h6 strong,
 }
 
 
-/* Gradient Scroll Text: scroll progress sweeps each word through the
-   KENAME palette, beginning muted and resolving into the full gradient. */
+/* Combined Gradient Scroll Text:
+   the base word stays subdued while a clipped gradient layer is revealed
+   from left to right. Both the reveal edge and gradient sweep follow scroll. */
 .scroll-text-reveal{
   background:none !important;
   background-image:none !important;
@@ -2817,20 +2818,34 @@ h6 span,h6 em,h6 strong,
   -webkit-text-fill-color:initial !important;
 }
 .scroll-text-reveal .scroll-reveal-word{
-  display:inline;
-  background-image:linear-gradient(90deg,#77717e 0%,#fff41f 24%,#f960eb 52%,#ff854d 78%,#fff41f 100%);
+  position:relative;
+  display:inline-block;
+  color:#77717e !important;
+  -webkit-text-fill-color:#77717e !important;
+  white-space:pre-wrap;
+}
+.scroll-text-reveal .scroll-reveal-word::before{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  white-space:pre-wrap;
+  background-image:linear-gradient(90deg,#fff41f 0%,#f960eb 48%,#ff854d 78%,#fff41f 100%);
   background-size:400% 100%;
   background-position:var(--word-position,100%) 0%;
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
   -webkit-text-fill-color:transparent;
-  transition:background-position .12s linear;
+  clip-path:inset(0 calc((1 - var(--word-reveal,0)) * 100%) 0 0);
+  transition:background-position .12s linear,clip-path .08s linear;
+  pointer-events:none;
 }
 @media(prefers-reduced-motion:reduce){
-  .scroll-text-reveal .scroll-reveal-word{
+  .scroll-text-reveal .scroll-reveal-word::before{
     background-position:0% 0%;
     background-image:linear-gradient(135deg,#fff41f 0%,#f960eb 50%,#ff854d 100%);
+    clip-path:none;
     transition:none;
   }
 }
