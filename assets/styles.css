@@ -916,6 +916,16 @@
   background-clip:border-box!important;
 }
 
+/* Our Name title: OUR stays solid white; only NAME receives the scroll animation. */
+.behind-name-section h1 .name-our{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:none!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+}
+
 /* Our Vision: one continuous purple editorial layout with a rising founder-selected image */
 .vision-section{
   min-height:calc(100svh - 1px);
