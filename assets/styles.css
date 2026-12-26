@@ -3704,3 +3704,40 @@ body.our-founder-page .founder-bio p:first-child{
     animation:none!important;
   }
 }
+
+/* Final homepage hero override: isolate it from global heading span styles. */
+.hero h1 .hero-title-text .hero-word{
+  color:#fdf5b9!important;
+  -webkit-text-fill-color:#fdf5b9!important;
+  background:none!important;
+  background-image:none!important;
+  background-color:transparent!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+}
+.hero h1 .hero-title-text.hero-gradient-intro{
+  display:inline-block!important;
+  clip-path:inset(0 100% 0 0)!important;
+  animation:heroPhraseSwipe 1.55s cubic-bezier(.2,.7,.2,1) forwards!important;
+}
+.hero h1 .hero-title-text.hero-gradient-intro .hero-word{
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  background-color:transparent!important;
+  background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
+  background-size:300% 100%!important;
+  background-position:0% 50%!important;
+  background-repeat:no-repeat!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  animation:heroGradientFlow 7s ease-in-out infinite alternate!important;
+}
+.hero h1 .hero-title-text.hero-gradient-intro .hero-word:first-child{
+  background-image:radial-gradient(circle at 50% 50%,#f960eb 0%,#e985df 24%,#eeb0d0 48%,#f5c59a 72%,#ff854d 100%)!important;
+  background-size:100% 100%!important;
+  animation:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 .hero-title-text .hero-word{animation:none!important;opacity:1!important;transform:none!important}
+  .hero h1 .hero-title-text.hero-gradient-intro{clip-path:none!important;animation:none!important}
+}
