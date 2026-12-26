@@ -3258,3 +3258,33 @@ img,video{height:auto}
     background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
   }
 }
+
+
+/* Final heading-wide reveal: a single clipped gradient and a single moving
+   base-color mask eliminate per-word seams and keep the color sweep continuous. */
+.scroll-text-reveal{
+  --reveal-progress:0%;
+  --reveal-base:#fff;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  background-color:transparent!important;
+  background-image:
+    linear-gradient(to right,
+      transparent 0%,
+      transparent var(--reveal-progress),
+      var(--reveal-base) var(--reveal-progress),
+      var(--reveal-base) 100%),
+    linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
+  background-size:100% 100%,100% 100%!important;
+  background-position:0 0,0 0!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  animation:none!important;
+  transition:none!important;
+}
+.scroll-text-reveal,
+.scroll-text-reveal *{
+  -webkit-text-fill-color:transparent!important;
+}
