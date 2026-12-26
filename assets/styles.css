@@ -3078,3 +3078,23 @@ h6 span,h6 em,h6 strong,
     box-shadow:none !important;
   }
 }
+
+
+/* Hover state: keep the black surface confined to the navigation panel,
+   rather than expanding it across the full header. */
+@media(min-width:901px){
+  .site-header:hover,
+  .site-header.scrolled:hover{
+    background:transparent !important;
+    background-color:transparent !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  .site-header:hover .nav,
+  .site-header.scrolled:hover .nav{
+    background:#010101 !important;
+    background-color:#010101 !important;
+    padding:8px 14px !important;
+    border-radius:8px !important;
+  }
+}
