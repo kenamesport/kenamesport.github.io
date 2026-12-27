@@ -255,6 +255,7 @@ if (isHomePage) {
     }
     heading.classList.add("scroll-text-reveal");
     if (label === "OUR FRAMEWORK") heading.classList.add("framework-heading-reveal");
+    if (label === "MATCHDAY") heading.classList.add("matchday-heading-reveal");
     heading.style.setProperty("--reveal-base",
       label === "EXPERIENCE HER GAME" ? "#fdf5b9" :
       ["WHERE THE GAME TAKES YOU","OUR FRAMEWORK","KENAME IN THE NEWS","WHERE WE'VE BEEN","OUR PARTNERS"].includes(label) ? "#888" : "#fff");
