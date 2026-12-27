@@ -4327,3 +4327,16 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
   background-clip:text!important;
   -webkit-background-clip:text!important;
 }
+
+
+/* Keep the final S in TERMS and final Y in PRIVACY POLICY inside the scroll-gradient paint area. */
+.page-hero h1.scroll-text-reveal.legal-heading-reveal{
+  display:inline-block!important;
+  width:max-content;
+  max-width:100%;
+  padding-right:.18em!important;
+  margin-right:-.18em!important;
+  overflow:visible!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+}
