@@ -4099,3 +4099,18 @@ body.our-founder-page .founder-bio p:first-child{
   margin-right:-.14em!important;
   overflow:visible!important;
 }
+
+
+/* Final footer column fix: the older nth-of-type rules had higher specificity
+   and placed WHO WE ARE and OUR FRAMEWORK in the same grid column. Use the
+   named footer classes with matching specificity so each column stays distinct. */
+@media(min-width:901px){
+  .site-footer .footer-main > .footer-col.footer-who{grid-column:2!important;grid-row:1!important}
+  .site-footer .footer-main > .footer-col.footer-framework{grid-column:3!important;grid-row:1!important}
+  .site-footer .footer-main > .footer-col.footer-shop{grid-column:4!important;grid-row:1!important}
+}
+@media(max-width:900px){
+  .site-footer .footer-main > .footer-col.footer-who{grid-column:1!important;grid-row:2!important}
+  .site-footer .footer-main > .footer-col.footer-framework{grid-column:2!important;grid-row:2!important}
+  .site-footer .footer-main > .footer-col.footer-shop{grid-column:1!important;grid-row:3!important}
+}
