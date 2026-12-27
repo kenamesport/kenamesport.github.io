@@ -3822,3 +3822,30 @@ body.our-founder-page .founder-bio p:first-child{
 .partners > h2.scroll-text-reveal{
   background-position:0 0,var(--gradient-position,0%) 50%!important;
 }
+
+
+/* Footer navigation: restore a compact three-column link group, with the
+   KENAME mark anchored at the far right and no oversized gaps between links. */
+@media(min-width:901px){
+  .site-footer .footer-main{
+    grid-template-columns:max-content max-content max-content minmax(190px,1fr)!important;
+    column-gap:clamp(34px,5vw,72px)!important;
+    row-gap:18px!important;
+    align-items:start!important;
+  }
+  .site-footer .footer-brand{
+    grid-column:4!important;
+    grid-row:1!important;
+    justify-self:end!important;
+  }
+  .site-footer .footer-brand .social-row{
+    top:88px!important;
+    left:0!important;
+  }
+}
+.site-footer{
+  padding-top:44px!important;
+}
+.site-footer .footer-bottom{
+  margin-top:30px!important;
+}
