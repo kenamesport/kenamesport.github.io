@@ -4116,34 +4116,3 @@ body.our-founder-page .founder-bio p:first-child{
 }
 
 
-/* Give the final K its own correctly-sized gradient paint layer. Its reveal
-   progress is calculated from its position within the complete heading, so
-   the color sweep stays synchronized with the rest of OUR FRAMEWORK. */
-.scroll-text-reveal.framework-heading-reveal .framework-final-k{
-  display:inline-block!important;
-  padding-right:.10em!important;
-  margin-right:-.10em!important;
-  line-height:1.12!important;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-  background-color:transparent!important;
-  background-image:
-    linear-gradient(to right,
-      transparent 0%,
-      transparent var(--k-reveal-progress,0%),
-      var(--reveal-base,#888) var(--k-reveal-progress,0%),
-      var(--reveal-base,#888) 100%),
-    linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
-  background-size:100% 100%,300% 100%!important;
-  background-position:0 0,var(--gradient-position,0%) 50%!important;
-  background-repeat:no-repeat!important;
-  -webkit-background-clip:text!important;
-  background-clip:text!important;
-}
-@media(prefers-reduced-motion:reduce){
-  .scroll-text-reveal.framework-heading-reveal .framework-final-k{
-    background-image:linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
-    background-size:300% 100%!important;
-    background-position:50% 50%!important;
-  }
-}
