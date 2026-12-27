@@ -3877,3 +3877,49 @@ body.our-founder-page .founder-bio p:first-child{
 .site-footer .footer-bottom{
   margin-top:20px!important;
 }
+
+
+/* Footer layout refinement: social links return to the left, the wordmark
+   grows slightly, and the navigation shifts right while the block stays compact. */
+@media(min-width:901px){
+  .site-footer .footer-main{
+    grid-template-columns:max-content max-content max-content minmax(220px,1fr)!important;
+    column-gap:clamp(26px,3vw,40px)!important;
+    row-gap:8px!important;
+    align-items:start!important;
+  }
+  .site-footer .footer-col:first-of-type{
+    margin-left:16px!important;
+  }
+  .site-footer .footer-brand-logo{
+    width:clamp(64px,5.2vw,74px)!important;
+    max-height:64px!important;
+  }
+  .site-footer .footer-main > .social-row{
+    grid-column:1 / span 3!important;
+    grid-row:2!important;
+    justify-content:flex-start!important;
+    margin:2px 0 0!important;
+  }
+  .site-footer .footer-brand .social-row{
+    display:none!important;
+  }
+}
+.site-footer{
+  padding-top:28px!important;
+  padding-bottom:14px!important;
+}
+.site-footer .footer-bottom{
+  margin-top:14px!important;
+}
+@media(max-width:900px){
+  .site-footer .footer-main > .social-row{
+    grid-column:1 / -1!important;
+    justify-content:flex-start!important;
+    margin:0!important;
+  }
+  .site-footer .footer-brand-logo{
+    width:clamp(64px,10vw,76px)!important;
+    max-height:64px!important;
+  }
+}
