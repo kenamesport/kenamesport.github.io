@@ -3940,3 +3940,35 @@ body.our-founder-page .founder-bio p:first-child{
     grid-column:1 / span 3!important;grid-row:2!important;
   }
 }
+
+
+/* Center the three-column footer navigation as one group, keeping the
+   social links on the left and enlarging the KENAME mark on the right. */
+@media(min-width:901px){
+  .site-footer .footer-main{
+    grid-template-columns:minmax(140px,1fr) max-content max-content max-content minmax(140px,1fr)!important;
+    column-gap:clamp(28px,3vw,42px)!important;
+    align-items:start!important;
+  }
+  .site-footer .footer-main > .footer-col:nth-of-type(3){
+    grid-column:2!important;grid-row:1!important;margin-left:0!important;
+  }
+  .site-footer .footer-main > .footer-col:nth-of-type(4){
+    grid-column:3!important;grid-row:1!important;
+  }
+  .site-footer .footer-main > .footer-col:nth-of-type(5){
+    grid-column:4!important;grid-row:1!important;
+  }
+  .site-footer .footer-main > .social-row{
+    grid-column:1!important;grid-row:2!important;
+    justify-content:flex-start!important;
+  }
+  .site-footer .footer-brand{
+    grid-column:5!important;grid-row:1!important;
+    justify-self:end!important;align-self:start!important;
+  }
+  .site-footer .footer-brand-logo{
+    width:clamp(82px,7vw,100px)!important;
+    max-height:86px!important;
+  }
+}
