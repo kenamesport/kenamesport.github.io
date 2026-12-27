@@ -4231,3 +4231,29 @@ body.our-founder-page .founder-portrait img{
   body.our-founder-page .founder-portrait{width:min(100%,340px)!important}
   body.our-founder-page .founder-portrait img{height:auto!important;aspect-ratio:4/5!important;transform:scale(1.14)!important}
 }
+
+
+/* Founder name: single-line display typography matching OUR FOUNDER, with the shared scroll gradient. */
+body.our-founder-page .founder-portrait-caption h2.scroll-text-reveal{
+  display:block!important;
+  width:max-content!important;
+  max-width:none!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  font-family:Manrope,sans-serif!important;
+  font-size:clamp(15px,5.2vw,22px)!important;
+  font-weight:800!important;
+  line-height:.98!important;
+  letter-spacing:-.065em!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  background-color:transparent!important;
+  background-image:
+    linear-gradient(to right,transparent 0%,transparent var(--reveal-progress,0%),#fff var(--reveal-progress,0%),#fff 100%),
+    linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
+  background-size:100% 100%,300% 100%!important;
+  background-position:0 0,var(--gradient-position,0%) 50%!important;
+  background-repeat:no-repeat!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
