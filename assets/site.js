@@ -261,7 +261,7 @@ if (isHomePage) {
         }
       }
     }
-    if (["KENAME IN THE NEWS","WHERE WE'VE BEEN","OUR PARTNERS"].includes(label)) {
+    if (["HER GAME IS THE BEGINNING","KENAME IN THE NEWS","WHERE WE'VE BEEN","OUR PARTNERS"].includes(label)) {
       const unwrapInline = parent => {
         [...parent.children].forEach(child => {
           if (child.tagName === "BR") return;
