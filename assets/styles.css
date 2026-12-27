@@ -4199,3 +4199,14 @@ body.our-founder-page .founder-portrait-caption{
   transform:none!important;
   transition:none!important;
 }
+
+
+/* Keep the founder portrait more compact on desktop and mobile. */
+body.our-founder-page .founder-portrait{
+  width:min(100%,400px)!important;
+}
+@media(max-width:680px){
+  body.our-founder-page .founder-portrait{
+    width:min(100%,400px)!important;
+  }
+}
