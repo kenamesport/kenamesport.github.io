@@ -302,6 +302,14 @@ if (isHomePage) {
       const percent = (progress * 100).toFixed(2) + "%";
       heading.style.setProperty("--reveal-progress", percent);
       heading.style.setProperty("--gradient-position", percent);
+      const finalK = heading.querySelector(".framework-final-k");
+      if (finalK) {
+        const kRect = finalK.getBoundingClientRect();
+        const kStart = kRect.left - rect.left;
+        const kWidth = Math.max(1, kRect.width);
+        const kProgress = clamp((progress * rect.width - kStart) / kWidth);
+        finalK.style.setProperty("--k-reveal-progress", (kProgress * 100).toFixed(2) + "%");
+      }
     });
   };
   let ticking = false;
