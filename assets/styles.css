@@ -4182,3 +4182,20 @@ body.our-founder-page .founder-bio p:first-child{
 }
 
 
+
+
+/* Founder identity stays visible; the black readability gradient appears on hover. */
+body.our-founder-page .founder-portrait::after{
+  opacity:0!important;
+  background:linear-gradient(180deg,rgba(1,1,1,0) 38%,rgba(1,1,1,.88) 100%)!important;
+  transition:opacity .35s ease!important;
+}
+body.our-founder-page .founder-portrait:hover::after,
+body.our-founder-page .founder-portrait:focus-within::after{
+  opacity:1!important;
+}
+body.our-founder-page .founder-portrait-caption{
+  opacity:1!important;
+  transform:none!important;
+  transition:none!important;
+}
