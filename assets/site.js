@@ -254,7 +254,23 @@ if (isHomePage) {
       unwrapInline(heading);
     }
     heading.classList.add("scroll-text-reveal");
-    if (label === "OUR FRAMEWORK") heading.classList.add("framework-heading-reveal");
+    if (label === "OUR FRAMEWORK") {
+      heading.classList.add("framework-heading-reveal");
+      // Paint the final K independently so the gradient reaches its pointed
+      // upper and lower joins without changing the heading-wide reveal.
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      let lastText = null;
+      while (walker.nextNode()) lastText = walker.currentNode;
+      if (lastText && lastText.nodeValue.endsWith("K")) {
+        const before = lastText.nodeValue.slice(0, -1);
+        const finalK = document.createElement("span");
+        finalK.className = "framework-final-k";
+        finalK.textContent = "K";
+        lastText.parentNode.insertBefore(document.createTextNode(before), lastText);
+        lastText.parentNode.insertBefore(finalK, lastText);
+        lastText.remove();
+      }
+    }
     if (label === "MATCHDAY") heading.classList.add("matchday-heading-reveal");
     if (label === "MEDIA") heading.classList.add("media-heading-reveal");
     if (label === "CONSULTING") heading.classList.add("consulting-heading-reveal");
