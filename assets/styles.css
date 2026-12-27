@@ -4108,32 +4108,19 @@ body.our-founder-page .founder-bio p:first-child{
 }
 
 
-/* Enlarge Guyway's visible artwork to match the neighboring WeTravel logo. */
+/* Make the Guyway logo more prominent in the OUR PARTNERS section. */
 .partners .partner-logos-real img:first-child{
-  width:min(280px,30vw)!important;
-  height:110px!important;
-  max-width:280px!important;
+  width:min(360px,36vw)!important;
+  height:140px!important;
+  max-width:360px!important;
+  object-fit:contain!important;
 }
 @media(max-width:680px){
   .partners .partner-logos-real img:first-child{
-    width:min(75vw,280px)!important;
-    height:110px!important;
-    max-width:280px!important;
+    width:min(88vw,340px)!important;
+    height:132px!important;
+    max-width:340px!important;
   }
-}
-
-
-/* The final K uses the FRAMEWORK palette without the moving scroll sweep. */
-.scroll-text-reveal.framework-heading-reveal .framework-static-k{
-  display:inline-block;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-  background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
-  background-size:100% 100%!important;
-  background-position:50% 50%!important;
-  background-repeat:no-repeat!important;
-  -webkit-background-clip:text!important;
-  background-clip:text!important;
 }
 /* Give the final K in OUR FRAMEWORK room beyond the clipped text background. */
 .scroll-text-reveal.framework-heading-reveal{
