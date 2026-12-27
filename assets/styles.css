@@ -4052,3 +4052,18 @@ body.our-founder-page .founder-bio p:first-child{
   .site-footer .footer-main > .footer-framework{grid-column:2!important;grid-row:2!important}
   .site-footer .footer-main > .footer-shop{grid-column:1!important;grid-row:3!important}
 }
+
+
+/* Match the Guyway partner logo to the WeTravel logo dimensions. */
+.partners .partner-logos-real img:first-child{
+  width:min(210px,30vw)!important;
+  height:82px!important;
+  max-width:210px!important;
+}
+@media(max-width:680px){
+  .partners .partner-logos-real img:first-child{
+    width:min(42vw,180px)!important;
+    height:82px!important;
+    max-width:180px!important;
+  }
+}
