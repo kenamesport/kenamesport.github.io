@@ -4257,3 +4257,25 @@ body.our-founder-page .founder-portrait-caption h2.scroll-text-reveal{
   -webkit-background-clip:text!important;
   background-clip:text!important;
 }
+
+
+/* Keep the final R in FOUNDER fully inside its text-clipped reveal area.
+   The unrevealed state is solid white; the gradient only appears as progress advances. */
+.our-founder-page .page-hero h1 .founder-word-reveal.scroll-text-reveal{
+  display:inline-block!important;
+  padding-right:.16em!important;
+  margin-right:-.16em!important;
+  --reveal-base:#fff!important;
+  background-image:
+    linear-gradient(to right,
+      transparent 0%,
+      transparent var(--reveal-progress),
+      #fff var(--reveal-progress),
+      #fff 100%),
+    linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
+  background-size:100% 100%,300% 100%!important;
+  background-position:0 0,var(--gradient-position) 50%!important;
+  background-repeat:no-repeat!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
