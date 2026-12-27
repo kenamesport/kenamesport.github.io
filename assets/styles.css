@@ -4210,3 +4210,24 @@ body.our-founder-page .founder-portrait{
     width:min(100%,400px)!important;
   }
 }
+
+
+/* Founder portrait: reduce the overall frame and tighten the crop around the subject. */
+body.our-founder-page .founder-portrait{
+  width:min(100%,340px)!important;
+}
+body.our-founder-page .founder-portrait img{
+  width:100%!important;
+  height:480px!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center 22%!important;
+  transform:scale(1.14)!important;
+  transform-origin:center 22%!important;
+}
+@media(max-width:680px){
+  body.our-founder-page .founder-portrait{width:min(100%,340px)!important}
+  body.our-founder-page .founder-portrait img{height:auto!important;aspect-ratio:4/5!important;transform:scale(1.14)!important}
+}
