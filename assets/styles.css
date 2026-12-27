@@ -4054,17 +4054,17 @@ body.our-founder-page .founder-bio p:first-child{
 }
 
 
-/* Match the Guyway partner logo to the WeTravel logo dimensions. */
+/* Enlarge Guyway's visible artwork to match the neighboring WeTravel logo. */
 .partners .partner-logos-real img:first-child{
-  width:min(210px,30vw)!important;
-  height:82px!important;
-  max-width:210px!important;
+  width:min(280px,30vw)!important;
+  height:110px!important;
+  max-width:280px!important;
 }
 @media(max-width:680px){
   .partners .partner-logos-real img:first-child{
-    width:min(42vw,180px)!important;
-    height:82px!important;
-    max-width:180px!important;
+    width:min(75vw,280px)!important;
+    height:110px!important;
+    max-width:280px!important;
   }
 }
 
