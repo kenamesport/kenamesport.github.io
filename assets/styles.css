@@ -3394,6 +3394,60 @@ img,video{height:auto}
 }
 
 
+/* Founder portrait identity reveal: styled like the KENAME IN THE NEWS headlines. */
+body.our-founder-page .founder-portrait{
+  width:min(100%,400px)!important;
+  cursor:default;
+}
+body.our-founder-page .founder-portrait img{
+  transform:scale(1.085);
+  transform-origin:center center;
+}
+body.our-founder-page .founder-portrait:hover img,
+body.our-founder-page .founder-portrait:focus-within img{
+  transform:scale(1.13);
+}
+body.our-founder-page .founder-portrait-caption{
+  position:absolute;
+  z-index:3;
+  left:clamp(20px,4vw,30px);
+  right:20px;
+  bottom:clamp(20px,4vw,30px);
+  color:#fff;
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .35s ease,transform .35s ease;
+  pointer-events:none;
+}
+body.our-founder-page .founder-portrait:hover .founder-portrait-caption,
+body.our-founder-page .founder-portrait:focus-within .founder-portrait-caption{
+  opacity:1;
+  transform:translateY(0);
+}
+body.our-founder-page .founder-portrait-caption h2{
+  margin:0 0 8px;
+  max-width:95%;
+  color:#fff!important;
+  font:800 clamp(21px,2.1vw,29px)/1.12 Manrope,sans-serif;
+  letter-spacing:-.035em;
+}
+body.our-founder-page .founder-portrait-caption p{
+  margin:0;
+  color:#fff!important;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.13em;
+  line-height:1.5;
+  text-transform:uppercase;
+}
+@media(max-width:680px){
+  body.our-founder-page .founder-portrait{width:min(100%,400px)!important}
+  body.our-founder-page .founder-portrait-caption{left:20px;right:16px;bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.our-founder-page .founder-portrait-caption{transition:none!important}
+}
+
 /* Our Founder portrait: centered editorial image, dark gradient treatment,
    and a full-colour hover reveal. Biography follows the image. */
 body.our-founder-page .founder-profile{
