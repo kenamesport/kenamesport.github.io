@@ -4067,3 +4067,11 @@ body.our-founder-page .founder-bio p:first-child{
     max-width:180px!important;
   }
 }
+
+
+/* Give the final K in OUR FRAMEWORK room beyond the clipped text background. */
+.scroll-text-reveal.framework-heading-reveal{
+  padding-right:.14em!important;
+  margin-right:-.14em!important;
+  overflow:visible!important;
+}
