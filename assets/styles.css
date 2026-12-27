@@ -4300,3 +4300,24 @@ body.media-page .content-wrap h2.scroll-text-reveal,
 body.consulting-page .content-wrap h2.scroll-text-reveal{
   --reveal-base:#888!important;
 }
+
+
+/* Keep the final E in NAME fully inside its text-clipped scroll reveal area. */
+.behind-name-copy h1 .name-word-reveal.scroll-text-reveal{
+  display:inline-block!important;
+  padding-right:.16em!important;
+  margin-right:-.16em!important;
+  --reveal-base:#fff!important;
+  background-image:
+    linear-gradient(to right,
+      transparent 0%,
+      transparent var(--reveal-progress),
+      #fff var(--reveal-progress),
+      #fff 100%),
+    linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
+  background-size:100% 100%,300% 100%!important;
+  background-position:0 0,var(--gradient-position) 50%!important;
+  background-repeat:no-repeat!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
