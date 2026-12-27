@@ -4075,3 +4075,11 @@ body.our-founder-page .founder-bio p:first-child{
   margin-right:-.14em!important;
   overflow:visible!important;
 }
+
+
+/* Give the final Y in the Matchday page title room beyond the clipped text background. */
+.page-hero h1.scroll-text-reveal.matchday-heading-reveal{
+  padding-right:.14em!important;
+  margin-right:-.14em!important;
+  overflow:visible!important;
+}
