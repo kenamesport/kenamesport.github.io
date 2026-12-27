@@ -4134,8 +4134,8 @@ body.our-founder-page .founder-bio p:first-child{
       var(--reveal-base,#888) var(--k-reveal-progress,0%),
       var(--reveal-base,#888) 100%),
     linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
-  background-size:100% 100%,100% 100%!important;
-  background-position:0 0,50% 50%!important;
+  background-size:100% 100%,300% 100%!important;
+  background-position:0 0,var(--gradient-position,0%) 50%!important;
   background-repeat:no-repeat!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
@@ -4143,7 +4143,7 @@ body.our-founder-page .founder-bio p:first-child{
 @media(prefers-reduced-motion:reduce){
   .scroll-text-reveal.framework-heading-reveal .framework-final-k{
     background-image:linear-gradient(135deg,#f960eb 0%,#fff741 33.333%,#ff854d 66.666%,#f960eb 100%)!important;
-    background-size:100% 100%!important;
-    background-position:center center!important;
+    background-size:300% 100%!important;
+    background-position:50% 50%!important;
   }
 }
