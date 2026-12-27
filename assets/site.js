@@ -242,6 +242,25 @@ if (isHomePage) {
     // These headings must be painted as one continuous text run. Unwrap
     // nested <em>/<span> elements so the parent background-clip covers every
     // word, including THE NEWS, BEEN, and the final S in PARTNERS.
+    // Keep the final K in OUR FRAMEWORK on the same palette, but visually static.
+    if (label === "OUR FRAMEWORK") {
+      const frameworkWord = heading.querySelector("em");
+      if (frameworkWord) {
+        const walker = document.createTreeWalker(frameworkWord, NodeFilter.SHOW_TEXT);
+        let lastTextNode = null;
+        while (walker.nextNode()) lastTextNode = walker.currentNode;
+        if (lastTextNode && lastTextNode.nodeValue.endsWith("K")) {
+          const before = lastTextNode.nodeValue.slice(0, -1);
+          const finalK = document.createElement("span");
+          finalK.className = "framework-static-k";
+          finalK.textContent = "K";
+          const fragment = document.createDocumentFragment();
+          if (before) fragment.appendChild(document.createTextNode(before));
+          fragment.appendChild(finalK);
+          lastTextNode.parentNode.replaceChild(fragment, lastTextNode);
+        }
+      }
+    }
     if (["KENAME IN THE NEWS","WHERE WE'VE BEEN","OUR PARTNERS"].includes(label)) {
       const unwrapInline = parent => {
         [...parent.children].forEach(child => {
