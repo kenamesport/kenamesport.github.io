@@ -34,8 +34,7 @@ const footer = `
 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 8.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6M3.7 10h3v10h-3zm5 0h2.9v1.4h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.7 2 3.7 4.6V20h-3v-5c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20h-3z"/></svg></a>
 <a href="https://www.youtube.com/@kenamesport" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.9a3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9M9.8 15.5v-7l6 3.5z"/></svg></a>
-</div></div>
-<div class="footer-col"><h4>WHO WE ARE</h4><a href="${page("our-vision.html")}">Our Vision</a><a href="${page("behind-the-name.html")}">Our Name</a><a href="${page("meet-the-founder.html")}">Our Founder</a></div>
+</div></div><div class="social-row" aria-label="KENAME Sport social media"><h4>WHO WE ARE</h4><a href="${page("our-vision.html")}">Our Vision</a><a href="${page("behind-the-name.html")}">Our Name</a><a href="${page("meet-the-founder.html")}">Our Founder</a></div>
 <div class="footer-col"><h4>OUR FRAMEWORK</h4><a href="${page("matchday.html")}">Matchday</a><a href="${page("travel.html")}">Travel</a><a href="${page("media.html")}">Media</a><a href="${page("consulting.html")}">Consulting</a></div>
 <div class="footer-col"><h4>SHOP</h4><a href="${page("kename-fc.html")}">KENAME FC</a></div>
 
