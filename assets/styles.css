@@ -4108,20 +4108,20 @@ body.our-founder-page .founder-bio p:first-child{
 }
 
 
-/* Crop the oversized transparent canvas in the supplied Guyway PNG so the
-   actual logo artwork fills a much larger horizontal area. */
+/* Match the visible Guyway artwork to the neighboring WeTravel logo.
+   The supplied PNG has transparent space above and below the wordmark. */
 .partners .partner-logos-real img:first-child{
-  width:min(600px,58vw)!important;
-  height:190px!important;
-  max-width:600px!important;
+  width:210px!important;
+  height:82px!important;
+  max-width:210px!important;
   object-fit:cover!important;
   object-position:center 50%!important;
 }
 @media(max-width:680px){
   .partners .partner-logos-real img:first-child{
-    width:min(94vw,520px)!important;
-    height:160px!important;
-    max-width:520px!important;
+    width:min(180px,42vw)!important;
+    height:70px!important;
+    max-width:180px!important;
     object-fit:cover!important;
     object-position:center 50%!important;
   }
