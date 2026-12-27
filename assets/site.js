@@ -302,6 +302,7 @@ if (isHomePage) {
       unwrapInline(heading);
     }
     heading.classList.add("scroll-text-reveal");
+    if (label === "TERMS" || label === "PRIVACY POLICY") heading.classList.add("legal-heading-reveal");
     if (label === "OUR FRAMEWORK") heading.classList.add("framework-heading-reveal");
     if (label === "MATCHDAY") heading.classList.add("matchday-heading-reveal");
     if (label === "MEDIA") heading.classList.add("media-heading-reveal");
