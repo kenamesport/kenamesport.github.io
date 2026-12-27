@@ -167,6 +167,12 @@ if (isHomePage) {
   const targets = [];
   document.querySelectorAll("main h1,main h2").forEach(heading => {
     const label = normalize(heading);
+    if (heading.matches(".our-founder-page .founder-portrait-caption h2")) {
+      heading.classList.add("scroll-text-reveal");
+      heading.style.setProperty("--reveal-base", "#fff");
+      targets.push(heading);
+      return;
+    }
     if (heading.matches(".hero h1")) {
       const heroText = heading.querySelector(".hero-title-text");
       if (heroText) {
