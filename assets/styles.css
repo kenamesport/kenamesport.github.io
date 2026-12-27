@@ -4279,3 +4279,24 @@ body.our-founder-page .founder-portrait-caption h2.scroll-text-reveal{
   -webkit-background-clip:text!important;
   background-clip:text!important;
 }
+
+
+/* Service-page hero titles use a stationary brand gradient. */
+.static-page-title-gradient{
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  background-image:linear-gradient(135deg,#f960eb 0%,#fff741 50%,#ff854d 100%)!important;
+  background-size:100% 100%!important;
+  background-position:50% 50%!important;
+  background-repeat:no-repeat!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
+
+/* Service-page body section headings reveal the gradient over a grey base. */
+body.matchday-page .content-wrap h2.scroll-text-reveal,
+body.travel-page .content-wrap h2.scroll-text-reveal,
+body.media-page .content-wrap h2.scroll-text-reveal,
+body.consulting-page .content-wrap h2.scroll-text-reveal{
+  --reveal-base:#888!important;
+}
