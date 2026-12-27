@@ -167,6 +167,18 @@ if (isHomePage) {
   const targets = [];
   document.querySelectorAll("main h1,main h2").forEach(heading => {
     const label = normalize(heading);
+    if (heading.matches("body.matchday-page .page-hero h1,body.travel-page .page-hero h1,body.media-page .page-hero h1,body.consulting-page .page-hero h1")) {
+      heading.classList.add("static-page-title-gradient");
+      return;
+    }
+    if (heading.matches("body.matchday-page .content-wrap h2,body.travel-page .content-wrap h2,body.media-page .content-wrap h2,body.consulting-page .content-wrap h2")) {
+      heading.classList.add("scroll-text-reveal");
+      heading.style.setProperty("--reveal-base", "#888");
+      const align = getComputedStyle(heading).textAlign;
+      heading.style.marginInline = align === "center" ? "auto" : align === "right" ? "0 0" : "0";
+      targets.push(heading);
+      return;
+    }
     if (heading.matches(".our-founder-page .founder-portrait-caption h2")) {
       heading.classList.add("scroll-text-reveal");
       heading.style.setProperty("--reveal-base", "#fff");
