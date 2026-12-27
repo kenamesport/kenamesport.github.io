@@ -3849,3 +3849,31 @@ body.our-founder-page .founder-bio p:first-child{
 .site-footer .footer-bottom{
   margin-top:30px!important;
 }
+
+
+/* Footer refinement: keep social links clearly below the navigation line,
+   reduce the right-side KENAME mark, and tighten the overall footer block. */
+@media(min-width:901px){
+  .site-footer .footer-main{
+    column-gap:clamp(24px,3.2vw,44px)!important;
+    row-gap:10px!important;
+  }
+  .site-footer .footer-brand-logo{
+    width:clamp(46px,4.2vw,58px)!important;
+    max-height:52px!important;
+  }
+  .site-footer .footer-brand .social-row{
+    position:static!important;
+    top:auto!important;
+    left:auto!important;
+    justify-content:flex-end!important;
+    margin-top:18px!important;
+  }
+}
+.site-footer{
+  padding-top:32px!important;
+  padding-bottom:18px!important;
+}
+.site-footer .footer-bottom{
+  margin-top:20px!important;
+}
