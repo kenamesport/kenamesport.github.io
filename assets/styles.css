@@ -4108,18 +4108,22 @@ body.our-founder-page .founder-bio p:first-child{
 }
 
 
-/* Make the Guyway logo more prominent in the OUR PARTNERS section. */
+/* Crop the oversized transparent canvas in the supplied Guyway PNG so the
+   actual logo artwork fills a much larger horizontal area. */
 .partners .partner-logos-real img:first-child{
-  width:min(360px,36vw)!important;
-  height:140px!important;
-  max-width:360px!important;
-  object-fit:contain!important;
+  width:min(600px,58vw)!important;
+  height:190px!important;
+  max-width:600px!important;
+  object-fit:cover!important;
+  object-position:center 50%!important;
 }
 @media(max-width:680px){
   .partners .partner-logos-real img:first-child{
-    width:min(88vw,340px)!important;
-    height:132px!important;
-    max-width:340px!important;
+    width:min(94vw,520px)!important;
+    height:160px!important;
+    max-width:520px!important;
+    object-fit:cover!important;
+    object-position:center 50%!important;
   }
 }
 /* Give the final K in OUR FRAMEWORK room beyond the clipped text background. */
