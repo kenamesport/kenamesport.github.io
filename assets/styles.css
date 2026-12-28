@@ -4399,3 +4399,37 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
   font-weight:800;
   letter-spacing:.12em;
 }
+
+
+/* Matchday hero: place the introduction alongside the title in a compact,
+   square justified column. Stack the two elements on smaller screens. */
+.matchday-page .page-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,570px);
+  align-items:center;
+  column-gap:clamp(36px,7vw,100px);
+}
+.matchday-page .page-hero h1{
+  margin:0;
+}
+.matchday-page .page-hero .page-intro{
+  width:100%;
+  max-width:570px;
+  margin:0 0 0 auto;
+  text-align:justify;
+  text-justify:inter-word;
+  font-size:15px;
+  line-height:1.65;
+}
+@media(max-width:680px){
+  .matchday-page .page-hero{
+    grid-template-columns:1fr;
+    row-gap:18px;
+  }
+  .matchday-page .page-hero .page-intro{
+    max-width:560px;
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+  }
+}
