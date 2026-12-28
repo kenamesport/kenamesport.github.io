@@ -91,7 +91,6 @@ if (isHomePage) {
   const track = overlay.querySelector("#saturdays-photo-track");
   const previous = overlay.querySelector(".gallery-prev");
   const next = overlay.querySelector(".gallery-next");
-  let returnFocus = null;
   const close = () => {
     overlay.classList.remove("is-open");
     overlay.setAttribute("aria-hidden", "true");
@@ -393,7 +392,6 @@ if (isHomePage) {
   const open = button => {
     const item = questions[Number(button.dataset.faqIndex)];
     if (!item) return;
-    returnFocus = button;
     questionHeading.textContent = item.querySelector("h3")?.textContent || "";
     answerText.textContent = item.querySelector("p")?.textContent || "";
     dialog.classList.add("is-open");
