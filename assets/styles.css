@@ -4551,3 +4551,17 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
     line-height:1.6;
   }
 }
+
+
+/* Keep the final L in the Travel hero title inside the visible gradient paint area. */
+.travel-page .page-hero h1.static-page-title-gradient{
+  display:inline-block!important;
+  width:max-content!important;
+  max-width:none!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  padding-right:.18em!important;
+  margin-right:-.18em!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+}
