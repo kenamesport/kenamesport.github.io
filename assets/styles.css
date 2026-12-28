@@ -4909,3 +4909,7 @@ body.faq-dialog-open{overflow:hidden}
  .consulting-page .consulting-process-grid article>span{margin-bottom:18px}
 }
 @media(prefers-reduced-motion:reduce){.consulting-page .consulting-service-card{transition:none}}
+
+
+/* Match the Consulting contact band to the site's footer black. */
+.consulting-page .consulting-contact-band{background:#010101!important}
