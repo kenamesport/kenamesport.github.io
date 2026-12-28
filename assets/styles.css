@@ -4931,3 +4931,6 @@ body.faq-dialog-open{overflow:hidden}
 .consulting-page .consulting-service-card{
   background:#010101!important;
 }
+
+/* Consulting service card body copy in white; preserve heading styling. */
+.consulting-page .consulting-service-card p{color:#fff!important}
