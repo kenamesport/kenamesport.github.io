@@ -95,7 +95,7 @@ if (isHomePage) {
     overlay.classList.remove("is-open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("event-overlay-open");
-    document.querySelector("#travel-faq-heading")?.focus();
+    returnFocus?.focus();
   };
   const open = () => {
     returnFocus = document.activeElement;
@@ -382,12 +382,11 @@ if (isHomePage) {
   const questionHeading = dialog.querySelector("#travel-faq-dialog-question");
   const answerText = dialog.querySelector("#travel-faq-dialog-answer");
   const closeButton = dialog.querySelector(".faq-dialog-close");
-  let returnFocus = null;
   const close = () => {
     dialog.classList.remove("is-open");
     dialog.setAttribute("aria-hidden", "true");
     document.body.classList.remove("faq-dialog-open");
-    returnFocus?.focus();
+    document.querySelector("#travel-faq-heading")?.focus();
   };
   const open = button => {
     const item = questions[Number(button.dataset.faqIndex)];
