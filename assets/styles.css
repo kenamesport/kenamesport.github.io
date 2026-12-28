@@ -4931,3 +4931,9 @@ body.faq-dialog-open{overflow:hidden}
 .travel-page .travel-faq .faq-card-number,
 .travel-page .travel-faq .faq-card-question,
 .travel-page .travel-faq .faq-card-action{color:#fff!important}
+
+
+/* Travel FAQ answer pop-out: use the same black-and-white treatment. */
+.travel-page .faq-dialog-panel{background:#010101!important;color:#fff!important}
+.travel-page .faq-dialog-panel h3,
+.travel-page .faq-dialog-panel>p:last-child{color:#fff!important}
