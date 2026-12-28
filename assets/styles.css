@@ -4325,7 +4325,7 @@ body.consulting-page .content-wrap h2.scroll-text-reveal{
 
 /* Keep final glyphs fully inside the scroll-gradient paint area on service-page section headings. */
 body.matchday-page .content-wrap h2.clipped-heading-reveal-fix,
-body.travel-page .content-wrap h2.clipped-heading-reveal-fix,
+body.travel-page h2.clipped-heading-reveal-fix,
 body.media-page .content-wrap h2.clipped-heading-reveal-fix{
   display:inline-block!important;
   width:max-content!important;
