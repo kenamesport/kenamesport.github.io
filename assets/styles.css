@@ -4806,3 +4806,46 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
     margin-top:10px;
   }
 }
+
+
+/* Travel FAQ: continuous question-card carousel, inspired by WHERE WE'VE BEEN. */
+.travel-faq{padding-top:35px;padding-bottom:52px}
+.travel-faq>h2{margin-bottom:22px}
+.faq-carousel{position:relative;width:100%;overflow:hidden;padding:18px 8px 28px;margin:-18px -8px -8px}
+.faq-track{width:100%;overflow:hidden}
+.faq-track-inner{display:flex;align-items:stretch;gap:18px;width:max-content;animation:faq-carousel-scroll 42s linear infinite}
+.faq-carousel:hover .faq-track-inner,
+.faq-carousel:focus-within .faq-track-inner{animation-play-state:paused}
+.faq-card{position:relative;display:flex;flex:0 0 clamp(270px,27vw,340px);flex-direction:column;justify-content:space-between;min-height:270px;padding:25px 25px 23px;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:19px;background:linear-gradient(145deg,#24113d 0%,#0c0912 100%);color:#fff;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(25,12,42,.14);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.faq-card::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent 58%);pointer-events:none}
+.faq-card:hover,.faq-card:focus-visible{z-index:2;transform:translateY(-8px) scale(1.025);border-color:#ffff00;box-shadow:0 20px 38px rgba(25,12,42,.3);outline:none}
+.faq-card-number,.faq-card-question,.faq-card-action{position:relative;z-index:1}
+.faq-card-number{color:#ffff00;font-size:10px;font-weight:800;letter-spacing:.15em}
+.faq-card-question{display:block;margin:26px 0;color:#fff;font:800 clamp(19px,2vw,24px)/1.2 Manrope,sans-serif;letter-spacing:-.025em}
+.faq-card-action{display:flex;align-items:center;justify-content:space-between;color:rgba(255,255,255,.78);font-size:10px;font-weight:800;letter-spacing:.14em}
+@keyframes faq-carousel-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
+.faq-dialog{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+.faq-dialog.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.faq-dialog-backdrop{position:absolute;inset:0;background:rgba(5,3,10,.82);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.faq-dialog-panel{position:relative;z-index:1;width:min(100%,720px);max-height:min(82vh,760px);overflow-y:auto;padding:clamp(30px,5vw,54px);border:1px solid rgba(255,255,255,.18);border-radius:22px;background:linear-gradient(145deg,#211033,#09080d 78%);color:#fff;box-shadow:0 28px 90px rgba(0,0,0,.45);transform:translateY(12px) scale(.985);transition:transform .22s ease}
+.faq-dialog.is-open .faq-dialog-panel{transform:translateY(0) scale(1)}
+.faq-dialog-close{position:absolute;top:15px;right:18px;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:transparent;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.faq-dialog-close:hover,.faq-dialog-close:focus-visible{border-color:#ffff00;color:#ffff00;outline:none}
+.faq-dialog-eyebrow{margin:0 48px 22px 0;color:#ffff00;font-size:10px;font-weight:800;letter-spacing:.16em}
+.faq-dialog-panel h3{margin:0 0 22px;color:#fff;font:800 clamp(24px,4vw,36px)/1.15 Manrope,sans-serif;letter-spacing:-.03em}
+.faq-dialog-rule{width:54px;height:3px;margin:0 0 24px;background:#ffff00}
+.faq-dialog-panel>p:last-child{margin:0;color:rgba(255,255,255,.9);font-size:16px;line-height:1.8}
+body.faq-dialog-open{overflow:hidden}
+.faq-source{display:none}
+@media(max-width:680px){
+  .faq-track-inner{gap:14px;animation-duration:36s}
+  .faq-card{flex-basis:78vw;min-height:245px;padding:22px}
+  .faq-dialog{padding:14px}
+  .faq-dialog-panel{max-height:88vh;padding:30px 24px}
+  .faq-dialog-panel>p:last-child{font-size:15px;line-height:1.7}
+}
+@media(prefers-reduced-motion:reduce){
+  .faq-track-inner{animation:none}
+  .faq-carousel{overflow-x:auto}
+  .faq-card,.faq-dialog,.faq-dialog-panel{transition:none}
+}
