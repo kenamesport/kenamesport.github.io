@@ -4327,12 +4327,14 @@ body.consulting-page .content-wrap h2.scroll-text-reveal{
 body.matchday-page .content-wrap h2.clipped-heading-reveal-fix,
 body.travel-page .content-wrap h2.clipped-heading-reveal-fix,
 body.media-page .content-wrap h2.clipped-heading-reveal-fix{
-  display:block!important;
-  width:max-content;
-  max-width:100%;
-  padding-right:.18em!important;
-  margin-right:-.18em!important;
+  display:inline-block!important;
+  width:max-content!important;
+  max-width:none!important;
+  white-space:nowrap!important;
   overflow:visible!important;
+  overflow-wrap:normal!important;
+  padding-right:.28em!important;
+  margin-right:-.28em!important;
   background-clip:text!important;
   -webkit-background-clip:text!important;
 }
