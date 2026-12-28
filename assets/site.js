@@ -96,7 +96,7 @@ if (isHomePage) {
     overlay.classList.remove("is-open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("event-overlay-open");
-    returnFocus?.focus();
+    document.querySelector("#travel-faq-heading")?.focus();
   };
   const open = () => {
     returnFocus = document.activeElement;
