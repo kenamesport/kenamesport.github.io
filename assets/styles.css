@@ -1989,8 +1989,12 @@ body:not(.home-page) main .vision-copy{
 
 /* Saturdays Football event card and immersive gallery overlay */
 .matchday-event-card{
-  display:block;width:100%;padding:0;border:0;text-align:left;color:inherit;
-  font:inherit;cursor:pointer;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease;
+  display:block;width:100%;padding:30px;border:0;border-radius:18px;background:#fff;
+  text-align:left;color:inherit;font:inherit;cursor:pointer;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+@media(max-width:680px){
+  .matchday-event-card{padding:23px 20px}
 }
 .matchday-event-card:hover,.matchday-event-card:focus-visible{
   transform:translateY(-4px);box-shadow:0 16px 34px rgba(25,12,42,.16);
