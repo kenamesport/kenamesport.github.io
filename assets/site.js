@@ -363,3 +363,55 @@ if (isHomePage) {
   }
   requestUpdate();
 })();
+
+
+/* Accessible FAQ carousel: duplicate the track for seamless motion and open
+   the selected answer in a keyboard- and touch-friendly dialog. */
+(() => {
+  const carousel = document.querySelector(".faq-carousel");
+  const dialog = document.querySelector("#travel-faq-dialog");
+  const source = document.querySelector(".faq-source");
+  if (!carousel || !dialog || !source) return;
+  const originalTrack = carousel.querySelector(".faq-track-inner");
+  if (!originalTrack) return;
+  const clone = originalTrack.cloneNode(true);
+  clone.setAttribute("aria-hidden", "true");
+  clone.inert = true;
+  clone.querySelectorAll("button").forEach(button => button.setAttribute("tabindex", "-1"));
+  originalTrack.appendChild(clone);
+  const questions = [...source.querySelectorAll(".travel-faq-item")];
+  const questionHeading = dialog.querySelector("#travel-faq-dialog-question");
+  const answerText = dialog.querySelector("#travel-faq-dialog-answer");
+  const closeButton = dialog.querySelector(".faq-dialog-close");
+  let returnFocus = null;
+  const close = () => {
+    dialog.classList.remove("is-open");
+    dialog.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("faq-dialog-open");
+    returnFocus?.focus();
+  };
+  const open = button => {
+    const item = questions[Number(button.dataset.faqIndex)];
+    if (!item) return;
+    returnFocus = button;
+    questionHeading.textContent = item.querySelector("h3")?.textContent || "";
+    answerText.textContent = item.querySelector("p")?.textContent || "";
+    dialog.classList.add("is-open");
+    dialog.setAttribute("aria-hidden", "false");
+    document.body.classList.add("faq-dialog-open");
+    closeButton?.focus();
+  };
+  originalTrack.querySelectorAll(".faq-card").forEach(button => button.addEventListener("click", () => open(button)));
+  dialog.querySelectorAll("[data-faq-close]").forEach(button => button.addEventListener("click", close));
+  document.addEventListener("keydown", event => {
+    if (!dialog.classList.contains("is-open")) return;
+    if (event.key === "Escape") { event.preventDefault(); close(); }
+    if (event.key === "Tab") {
+      const focusable = [...dialog.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+})();
