@@ -4366,3 +4366,32 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
     line-height:1.6;
   }
 }
+
+
+/* Matchday event title and gallery credit refinements. */
+.matchday-event-title{
+  display:block;
+  width:max-content;
+  max-width:100%;
+  margin:0 0 12px;
+  font:800 clamp(20px,2.2vw,25px)/1.15 Manrope,sans-serif!important;
+  letter-spacing:-.035em;
+}
+.event-overlay-heading h2#saturdays-gallery-title{
+  margin:16px 0 22px;
+  font-size:clamp(34px,5vw,58px)!important;
+  line-height:1.02;
+}
+.event-gallery-heading{
+  align-items:center;
+  flex-wrap:wrap;
+}
+.event-gallery-heading a{
+  color:#FFF000!important;
+  -webkit-text-fill-color:#FFF000!important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
