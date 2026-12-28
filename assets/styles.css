@@ -4345,3 +4345,20 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
   background-clip:text!important;
   -webkit-background-clip:text!important;
 }
+
+
+/* Keep the Matchday introduction directly beneath the title, compact but comfortably readable. */
+.matchday-page .page-hero .page-intro{
+  max-width:900px;
+  margin:22px auto 0;
+  font-size:15px;
+  line-height:1.65;
+}
+@media(max-width:680px){
+  .matchday-page .page-hero .page-intro{
+    max-width:560px;
+    margin-top:18px;
+    font-size:14px;
+    line-height:1.6;
+  }
+}
