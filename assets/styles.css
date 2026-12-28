@@ -4849,3 +4849,63 @@ body.faq-dialog-open{overflow:hidden}
   .faq-carousel{overflow-x:auto}
   .faq-card,.faq-dialog,.faq-dialog-panel{transition:none}
 }
+
+/* Consulting page: services, audiences, process, proof of experience, and contact CTA. */
+.consulting-page .consulting-services{padding-top:82px;padding-bottom:92px}
+.consulting-page .consulting-section-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);column-gap:clamp(35px,7vw,100px);align-items:end;margin-bottom:34px}
+.consulting-page .consulting-kicker{margin:0 0 14px;color:var(--purple);font-size:10px;font-weight:800;letter-spacing:.17em}
+.consulting-page .consulting-section-heading .consulting-kicker{grid-column:1/-1}
+.consulting-page .consulting-section-heading h2{grid-column:1;grid-row:2;margin:0}
+.consulting-page .consulting-section-lead{grid-column:2;grid-row:2;margin:0 0 4px;text-align:justify;text-justify:inter-word;font-size:15px;line-height:1.75;color:#5e5865}
+.consulting-page .consulting-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.consulting-page .consulting-service-card{position:relative;min-height:225px;padding:30px;border-radius:17px;background:#fff;border:1px solid rgba(40,20,70,.07);transition:transform .25s ease,box-shadow .25s ease}
+.consulting-page .consulting-service-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(25,12,42,.09)}
+.consulting-page .consulting-card-number{display:block;margin-bottom:27px;color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.12em}
+.consulting-page .consulting-service-card h3{max-width:440px;margin:0 0 12px;font:800 19px/1.15 Manrope,sans-serif;letter-spacing:-.025em}
+.consulting-page .consulting-service-card p,.consulting-page .consulting-audience-list p,.consulting-page .consulting-process-grid p,.consulting-page .consulting-work-grid p{margin:0;color:#625c68;font-size:13px;line-height:1.75}
+.consulting-page .consulting-audiences{background:#f0edf5;padding:90px clamp(22px,5vw,70px)}
+.consulting-page .consulting-audiences-inner,.consulting-page .consulting-work-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(35px,7vw,95px)}
+.consulting-page .consulting-audiences h2,.consulting-page .consulting-work h2{margin:0 0 20px;font-size:clamp(38px,5vw,62px)}
+.consulting-page .consulting-audience-intro,.consulting-page .consulting-work-intro{margin:0;color:#625c68;font-size:14px;line-height:1.8}
+.consulting-page .consulting-audience-list{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.consulting-page .consulting-audience-list article{border-top:2px solid var(--purple);padding-top:14px}
+.consulting-page .consulting-audience-list h3,.consulting-page .consulting-process-grid h3,.consulting-page .consulting-work-grid h3{margin:0 0 9px;font:800 15px/1.25 Manrope,sans-serif}
+.consulting-page .consulting-process{padding-top:85px;padding-bottom:92px}
+.consulting-page .consulting-process .consulting-section-heading{display:block;margin-bottom:35px}
+.consulting-page .consulting-process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.consulting-page .consulting-process-grid article{padding:25px 24px 28px;border-top:3px solid var(--purple);background:#fff}
+.consulting-page .consulting-process-grid article>span{display:block;margin-bottom:28px;color:var(--purple);font:800 27px Manrope,sans-serif}
+.consulting-page .consulting-work{background:#171020;color:#fff;padding:90px clamp(22px,5vw,70px)}
+.consulting-page .consulting-work .consulting-kicker{color:#ffff00}
+.consulting-page .consulting-work h2{color:#fff}
+.consulting-page .consulting-work h2 em{color:#ffff00}
+.consulting-page .consulting-work-intro{color:#d0c9d8}
+.consulting-page .consulting-work-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px 22px}
+.consulting-page .consulting-work-grid article{border-top:1px solid rgba(255,255,255,.3);padding-top:15px}
+.consulting-page .consulting-work-grid article>span{display:block;margin-bottom:13px;color:#ffff00;font-size:9px;font-weight:800;letter-spacing:.14em}
+.consulting-page .consulting-work-grid h3{color:#fff}
+.consulting-page .consulting-work-grid p{color:#d0c9d8}
+.consulting-page .consulting-contact-band{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:76px clamp(22px,8vw,110px);background:var(--purple);color:#fff}
+.consulting-page .consulting-contact-band>div{max-width:690px}
+.consulting-page .consulting-contact-band .consulting-kicker{color:#ffff00}
+.consulting-page .consulting-contact-band h2{margin:0 0 17px;color:#fff;font-size:clamp(36px,5.5vw,68px)}
+.consulting-page .consulting-contact-band h2 em{color:#ffff00}
+.consulting-page .consulting-contact-band p:not(.consulting-kicker){max-width:620px;margin:0;color:rgba(255,255,255,.9);font-size:14px;line-height:1.8}
+.consulting-page .consulting-contact-band .button{flex:0 0 auto;background:#fff;color:var(--purple)}
+.consulting-page .consulting-contact-band .button:hover{background:#ffff00;color:#010101}
+@media(max-width:760px){
+ .consulting-page .consulting-section-heading{grid-template-columns:1fr;row-gap:15px}
+ .consulting-page .consulting-section-heading .consulting-kicker{grid-column:1}
+ .consulting-page .consulting-section-heading h2{grid-column:1;grid-row:2}
+ .consulting-page .consulting-section-lead{grid-column:1;grid-row:3;max-width:600px;text-align:left}
+ .consulting-page .consulting-audiences-inner,.consulting-page .consulting-work-inner{grid-template-columns:1fr;gap:32px}
+ .consulting-page .consulting-contact-band{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:560px){
+ .consulting-page .consulting-service-grid,.consulting-page .consulting-audience-list,.consulting-page .consulting-process-grid,.consulting-page .consulting-work-grid{grid-template-columns:1fr}
+ .consulting-page .consulting-service-card{min-height:0;padding:25px}
+ .consulting-page .consulting-card-number{margin-bottom:19px}
+ .consulting-page .consulting-process-grid article{padding:22px}
+ .consulting-page .consulting-process-grid article>span{margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){.consulting-page .consulting-service-card{transition:none}}
