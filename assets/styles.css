@@ -4934,3 +4934,10 @@ body.faq-dialog-open{overflow:hidden}
 
 /* Consulting service card body copy in white; preserve heading styling. */
 .consulting-page .consulting-service-card p{color:#fff!important}
+
+
+/* Travel FAQ cards: match the site's black header with white copy. */
+.travel-page .travel-faq .faq-card{background:#010101!important;color:#fff!important}
+.travel-page .travel-faq .faq-card-number,
+.travel-page .travel-faq .faq-card-question,
+.travel-page .travel-faq .faq-card-action{color:#fff!important}
