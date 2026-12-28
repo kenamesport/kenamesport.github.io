@@ -4635,3 +4635,39 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
     line-height:1.6;
   }
 }
+
+/* Media Reports & Interviews section: mirror the side-by-side title and
+   justified description used in the Media page hero. */
+.media-page .media-section-intro{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,570px);
+  align-items:center;
+  column-gap:clamp(36px,7vw,100px);
+  margin-bottom:28px;
+}
+.media-page .media-section-intro h2{
+  width:max-content;
+  max-width:100%;
+  margin:0;
+}
+.media-page .media-section-intro p{
+  width:100%;
+  max-width:570px;
+  margin:0 0 0 auto;
+  text-align:justify;
+  text-justify:inter-word;
+  font-size:15px;
+  line-height:1.65;
+}
+@media(max-width:680px){
+  .media-page .media-section-intro{
+    grid-template-columns:1fr;
+    row-gap:18px;
+  }
+  .media-page .media-section-intro p{
+    max-width:560px;
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+  }
+}
