@@ -4520,3 +4520,34 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
   .travel-partners .partner-logos-real img{width:min(160px,38vw);height:68px}
   .travel-faq-item{padding:21px 0}
 }
+
+
+/* Travel hero: mirror Matchday's side-by-side title and compact justified intro. */
+.travel-page .page-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,570px);
+  align-items:center;
+  column-gap:clamp(36px,7vw,100px);
+}
+.travel-page .page-hero h1{margin:0;}
+.travel-page .page-hero .page-intro{
+  width:100%;
+  max-width:570px;
+  margin:0 0 0 auto;
+  text-align:justify;
+  text-justify:inter-word;
+  font-size:15px;
+  line-height:1.65;
+}
+@media(max-width:680px){
+  .travel-page .page-hero{
+    grid-template-columns:1fr;
+    row-gap:18px;
+  }
+  .travel-page .page-hero .page-intro{
+    max-width:560px;
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+  }
+}
