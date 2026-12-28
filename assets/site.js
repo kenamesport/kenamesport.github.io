@@ -171,7 +171,7 @@ if (isHomePage) {
       heading.classList.add("static-page-title-gradient");
       return;
     }
-    if (heading.matches("body.matchday-page .content-wrap h2,body.travel-page .content-wrap h2,body.media-page .content-wrap h2,body.consulting-page .content-wrap h2")) {
+    if (heading.matches("body.matchday-page .content-wrap h2,body.travel-page main h2,body.media-page .content-wrap h2,body.consulting-page .content-wrap h2")) {
       const clippedHeadingLabels = ["WATCH PARTIES","UPCOMING TRIPS","READ SINCE 1895","MIXED ZONES, PRESSERS & REPORTS","FREQUENTLY ASKED QUESTIONS","OUR TRAVEL PARTNERS","WHAT'S INCLUDED"];
       if (clippedHeadingLabels.includes(label)) {
         // Paint these multi-word headings as one continuous text run so the
