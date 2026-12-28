@@ -4353,15 +4353,19 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
 
 /* Keep the Matchday introduction directly beneath the title, compact but comfortably readable. */
 .matchday-page .page-hero .page-intro{
-  max-width:900px;
-  margin:22px 0 0;
+  max-width:680px;
+  margin:22px 0 0 auto;
+  text-align:justify;
+  text-justify:inter-word;
   font-size:15px;
   line-height:1.65;
 }
 @media(max-width:680px){
   .matchday-page .page-hero .page-intro{
     max-width:560px;
-    margin-top:18px;
+    margin:18px 0 0 auto;
+    text-align:justify;
+    text-justify:inter-word;
     font-size:14px;
     line-height:1.6;
   }
