@@ -4925,16 +4925,6 @@ body.faq-dialog-open{overflow:hidden}
 .consulting-page .consulting-audience-list p{color:#d0c9d8!important}
 
 
-/* Consulting services cards: match the header black. */
-.consulting-page .consulting-services-grid article,
-.consulting-page .consulting-services-grid .service-card,
-.consulting-page .consulting-service-card{
-  background:#010101!important;
-}
-
-/* Consulting service card body copy in white; preserve heading styling. */
-.consulting-page .consulting-service-card p{color:#fff!important}
-
 
 /* Travel FAQ cards: match the site's black header with white copy. */
 .travel-page .travel-faq .faq-card{background:#010101!important;color:#fff!important}
