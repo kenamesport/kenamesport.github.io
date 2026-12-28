@@ -314,6 +314,12 @@ if (isHomePage) {
     heading.style.marginInline = align === "center" ? "auto" : align === "right" ? "0 0" : "0";
     targets.push(heading);
   });
+  // The Matchday event title uses the same reversible homepage scroll-gradient.
+  document.querySelectorAll("main .matchday-event-title").forEach(heading => {
+    heading.classList.add("scroll-text-reveal");
+    heading.style.setProperty("--reveal-base", "#888");
+    targets.push(heading);
+  });
   if (!targets.length) return;
 
   const clamp = value => Math.max(0, Math.min(1, value));
