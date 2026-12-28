@@ -4433,3 +4433,16 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
     line-height:1.6;
   }
 }
+
+/* Matchday hero title: keep the final Y inside the scroll-gradient paint area,
+   including when the title sits in the narrow first column of the hero grid. */
+.matchday-page .page-hero h1.scroll-text-reveal.matchday-heading-reveal{
+  display:inline-block!important;
+  width:max-content!important;
+  max-width:none!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  overflow-wrap:normal!important;
+  padding-right:.24em!important;
+  margin-right:-.24em!important;
+}
