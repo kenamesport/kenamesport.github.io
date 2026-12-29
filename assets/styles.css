@@ -4937,3 +4937,12 @@ body.faq-dialog-open{overflow:hidden}
 .travel-page .faq-dialog-panel{background:#010101!important;color:#fff!important}
 .travel-page .faq-dialog-panel h3,
 .travel-page .faq-dialog-panel>p:last-child{color:#fff!important}
+
+
+/* Matchday event-card titles must remain visible on the white cards. */
+.matchday-page .content-card .matchday-event-title{
+  color:#010101!important;
+  -webkit-text-fill-color:#010101!important;
+  background:none!important;
+  background-image:none!important;
+}
