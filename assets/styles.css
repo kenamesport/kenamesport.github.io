@@ -5057,3 +5057,46 @@ body.faq-dialog-open{overflow:hidden}
   .matchday-page .matchday-feature-card{min-height:400px;padding:22px}
   .matchday-page .matchday-feature-description{font-size:13px}
 }
+
+
+/* Founder identity sits beneath the portrait, before the biography. */
+body.our-founder-page .founder-portrait-caption{
+  position:static!important;
+  z-index:auto!important;
+  display:block!important;
+  width:min(100%,760px)!important;
+  margin:-10px auto 0!important;
+  padding:0!important;
+  color:#fff!important;
+  text-align:center!important;
+  opacity:1!important;
+  transform:none!important;
+  transition:none!important;
+  pointer-events:auto!important;
+}
+body.our-founder-page .founder-portrait-caption h2{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0 0 8px!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:none!important;
+  background-image:none!important;
+  font:800 clamp(22px,3vw,32px)/1.12 Manrope,sans-serif!important;
+  letter-spacing:-.045em!important;
+  white-space:normal!important;
+  text-align:center!important;
+}
+body.our-founder-page .founder-portrait-caption p{
+  margin:0!important;
+  color:rgba(255,255,255,.78)!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.13em!important;
+  line-height:1.5!important;
+  text-align:center!important;
+}
+@media(max-width:680px){
+  body.our-founder-page .founder-portrait-caption{margin:-8px auto 0!important}
+}
