@@ -412,3 +412,38 @@ if (isHomePage) {
     }
   });
 })();
+
+/* Rise & Rep Matchday event details overlay. */
+(() => {
+  const overlay = document.getElementById("riserep-event");
+  const opener = document.querySelector('[data-event-open="riserep-event"]');
+  if (!overlay || !opener) return;
+  let returnFocus = null;
+  const close = () => {
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("event-overlay-open");
+    returnFocus?.focus();
+  };
+  const open = () => {
+    returnFocus = document.activeElement;
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("event-overlay-open");
+    overlay.querySelector(".event-overlay-close")?.focus();
+  };
+  opener.addEventListener("click", open);
+  overlay.querySelectorAll("[data-riserep-close]").forEach(button => button.addEventListener("click", close));
+  document.addEventListener("keydown", event => {
+    if (!overlay.classList.contains("is-open")) return;
+    if (event.key === "Escape") close();
+    if (event.key === "Tab") {
+      const focusable = [...overlay.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+})();
