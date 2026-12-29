@@ -5100,3 +5100,33 @@ body.our-founder-page .founder-portrait-caption p{
 @media(max-width:680px){
   body.our-founder-page .founder-portrait-caption{margin:-8px auto 0!important}
 }
+
+
+/* Lock the founder name and role into one centered vertical stack. */
+body.our-founder-page .founder-portrait-caption{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+body.our-founder-page .founder-portrait-caption h2,
+body.our-founder-page .founder-portrait-caption p{
+  float:none!important;
+  position:static!important;
+  align-self:center!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  text-align:center!important;
+}
+body.our-founder-page .founder-portrait-caption h2{
+  order:1!important;
+  margin-top:0!important;
+  margin-bottom:8px!important;
+}
+body.our-founder-page .founder-portrait-caption p{
+  order:2!important;
+  margin-top:0!important;
+}
