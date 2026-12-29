@@ -4946,3 +4946,114 @@ body.faq-dialog-open{overflow:hidden}
   background:none!important;
   background-image:none!important;
 }
+
+/* Matchday: full-bleed event cards with the same reveal treatment as destination cards. */
+.matchday-page .matchday-event-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+.matchday-page .matchday-feature-card{
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:flex-end;
+  width:100%;
+  min-height:470px;
+  padding:clamp(24px,3vw,38px);
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background-color:#17131d;
+  background-position:center;
+  background-size:cover;
+  color:#fff;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+}
+.matchday-page .matchday-feature-saturdays{background-image:url("../STGZ0179.JPG");}
+.matchday-page .matchday-feature-riserep{background-image:url("https://images.pexels.com/photos/15863585/pexels-photo-15863585.jpeg?auto=compress&cs=tinysrgb&w=1400");}
+.matchday-page .matchday-feature-image{
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 42%;
+  transition:transform .55s ease;
+}
+.matchday-page .matchday-feature-shade{
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(0deg,rgba(1,1,1,.94) 0%,rgba(1,1,1,.62) 40%,rgba(1,1,1,.05) 100%);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.matchday-page .matchday-feature-copy{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  width:100%;
+  color:#fff;
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.matchday-page .matchday-feature-eyebrow{
+  margin-bottom:12px;
+  color:#fff41f;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+.matchday-page .matchday-feature-title{
+  display:block;
+  max-width:100%;
+  margin:0 0 12px;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font:800 clamp(24px,2.8vw,34px)/1.08 Manrope,sans-serif;
+  letter-spacing:-.045em;
+}
+.matchday-page .matchday-feature-description{
+  display:block;
+  max-width:620px;
+  color:#fff!important;
+  font-size:14px;
+  line-height:1.65;
+}
+.matchday-page .matchday-feature-action{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:22px;
+  padding-bottom:8px;
+  border-bottom:1px solid #fff41f;
+  color:#fff!important;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+}
+.matchday-page .matchday-feature-card:hover .matchday-feature-shade,
+.matchday-page .matchday-feature-card:focus-visible .matchday-feature-shade,
+.matchday-page .matchday-feature-card:hover .matchday-feature-copy,
+.matchday-page .matchday-feature-card:focus-visible .matchday-feature-copy{
+  opacity:1;
+}
+.matchday-page .matchday-feature-card:hover .matchday-feature-copy,
+.matchday-page .matchday-feature-card:focus-visible .matchday-feature-copy{transform:translateY(0)}
+.matchday-page .matchday-feature-card:hover .matchday-feature-image{transform:scale(1.035)}
+.matchday-page .matchday-feature-card:focus-visible{outline:2px solid #fff41f;outline-offset:4px}
+@media(hover:none),(max-width:760px){
+  .matchday-page .matchday-event-grid{grid-template-columns:1fr}
+  .matchday-page .matchday-feature-card{min-height:430px}
+  .matchday-page .matchday-feature-shade,
+  .matchday-page .matchday-feature-copy{opacity:1}
+  .matchday-page .matchday-feature-copy{transform:none}
+}
+@media(max-width:420px){
+  .matchday-page .matchday-feature-card{min-height:400px;padding:22px}
+  .matchday-page .matchday-feature-description{font-size:13px}
+}
