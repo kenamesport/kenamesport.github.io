@@ -5132,3 +5132,32 @@ body.our-founder-page .founder-portrait-caption p{
   order:2!important;
   margin-top:0!important;
 }
+
+/* Media page commercial transparency and editorial independence disclosure. */
+.media-page .media-commercial-disclosure{
+  max-width:1120px;
+  margin:76px auto 18px;
+  padding:30px 34px;
+  background:#010101;
+  border-left:4px solid #ffff00;
+}
+.media-page .media-commercial-disclosure h2{
+  margin:0 0 12px;
+  color:#ffff00!important;
+  font:800 12px/1.3 Manrope,sans-serif;
+  letter-spacing:.16em;
+}
+.media-page .media-commercial-disclosure p{
+  max-width:900px;
+  margin:0;
+  color:#fff!important;
+  font-size:14px;
+  line-height:1.75;
+}
+@media(max-width:680px){
+  .media-page .media-commercial-disclosure{
+    margin:52px auto 12px;
+    padding:24px 20px;
+  }
+  .media-page .media-commercial-disclosure p{font-size:13px}
+}
