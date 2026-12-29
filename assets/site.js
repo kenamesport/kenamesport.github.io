@@ -374,6 +374,8 @@ if (isHomePage) {
   const originalTrack = carousel.querySelector(".faq-track-inner");
   if (!originalTrack) return;
   const clone = originalTrack.cloneNode(true);
+  clone.classList.remove("faq-track-inner");
+  clone.classList.add("faq-track-copy");
   clone.setAttribute("aria-hidden", "true");
   clone.inert = true;
   clone.querySelectorAll("button").forEach(button => button.setAttribute("tabindex", "-1"));
