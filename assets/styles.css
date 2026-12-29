@@ -4814,6 +4814,7 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
 .faq-carousel{position:relative;width:100%;overflow:hidden;padding:18px 8px 28px;margin:-18px -8px -8px}
 .faq-track{width:100%;overflow:hidden}
 .faq-track-inner{display:flex;align-items:stretch;gap:18px;width:max-content;animation:faq-carousel-scroll 42s linear infinite}
+.faq-track-copy{display:flex;align-items:stretch;gap:18px;width:max-content;flex:none;animation:none!important}
 .faq-carousel:hover .faq-track-inner,
 .faq-carousel:focus-within .faq-track-inner{animation-play-state:paused}
 .faq-card{position:relative;display:flex;flex:0 0 clamp(270px,27vw,340px);flex-direction:column;justify-content:space-between;min-height:270px;padding:25px 25px 23px;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:19px;background:linear-gradient(145deg,#5817EB 0%,#3e0fae 100%);color:#fff;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(25,12,42,.14);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
@@ -4838,7 +4839,8 @@ body.media-page .content-wrap h2.clipped-heading-reveal-fix{
 body.faq-dialog-open{overflow:hidden}
 .faq-source{display:none}
 @media(max-width:680px){
-  .faq-track-inner{gap:14px;animation-duration:36s}
+  .faq-track-inner,.faq-track-copy{gap:14px}
+  .faq-track-inner{animation-duration:36s}
   .faq-card{flex-basis:78vw;min-height:245px;padding:22px}
   .faq-dialog{padding:14px}
   .faq-dialog-panel{max-height:88vh;padding:30px 24px}
