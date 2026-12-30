@@ -8,7 +8,7 @@ const header = `
 <a class="brand" href="${home}" aria-label="KENAME Sport home"><span class="brand-word">KENAME</span><img class="brand-logo" src="${logo}" alt="KENAME logo"></a>
 <nav class="nav" id="mainNav" aria-label="Main navigation">
 <a class="nav-link" href="${home}">Home</a>
-<div class="nav-group"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Who We Are <span class="chevron" aria-hidden="true"></span></button><div class="dropdown-menu"><a href="${page("our-vision.html")}">Our Vision</a><a href="${page("behind-the-name.html")}">Our Name</a><a href="${page("meet-the-founder.html")}">Our Founder</a></div></div>
+<div class="nav-group"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Who We Are <span class="chevron" aria-hidden="true"></span></button><div class="dropdown-menu"><a href="${page("our-vision.html")}">Our Vision</a><a href="${page("behind-the-name.html")}">Our Name</a><a href="${page("meet-the-founder.html")}">Meet the Founder</a></div></div>
 <div class="nav-group"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Our Framework <span class="chevron" aria-hidden="true"></span></button><div class="dropdown-menu"><a href="${page("matchday.html")}">Matchday</a><a href="${page("travel.html")}">Travel</a><a href="${page("media.html")}">Media</a><a href="${page("consulting.html")}">Consulting</a></div></div>
 <div class="nav-group"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Shop <span class="chevron" aria-hidden="true"></span></button><div class="dropdown-menu"><a href="${page("kename-fc.html")}">KENAME FC</a></div></div>
 <a class="nav-contact-mobile" href="${home}#contact">Contact</a>
