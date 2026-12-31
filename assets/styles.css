@@ -4987,6 +4987,15 @@ body.faq-dialog-open{overflow:hidden}
 }
 .matchday-page .matchday-feature-card:hover .matchday-feature-video,
 .matchday-page .matchday-feature-card:focus-visible .matchday-feature-video{transform:scale(1.035);}
+.matchday-page .riserep-event-video{
+  display:block;
+  width:100%;
+  max-height:min(68vh,720px);
+  margin-top:24px;
+  background:#010101;
+  object-fit:contain;
+  border-radius:12px;
+}
 .matchday-page .matchday-feature-image{
   position:absolute;
   z-index:-2;
