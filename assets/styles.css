@@ -4974,7 +4974,19 @@ body.faq-dialog-open{overflow:hidden}
   cursor:pointer;
 }
 .matchday-page .matchday-feature-saturdays{background-image:url("../STGZ0179.JPG");}
-.matchday-page .matchday-feature-riserep{background-image:url("https://images.pexels.com/photos/15863585/pexels-photo-15863585.jpeg?auto=compress&cs=tinysrgb&w=1400");}
+.matchday-page .matchday-feature-riserep{background-image:none;}
+.matchday-page .matchday-feature-video{
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .55s ease;
+}
+.matchday-page .matchday-feature-card:hover .matchday-feature-video,
+.matchday-page .matchday-feature-card:focus-visible .matchday-feature-video{transform:scale(1.035);}
 .matchday-page .matchday-feature-image{
   position:absolute;
   z-index:-2;
