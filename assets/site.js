@@ -91,10 +91,16 @@ if (isHomePage) {
   const track = overlay.querySelector("#saturdays-photo-track");
   const previous = overlay.querySelector(".gallery-prev");
   const next = overlay.querySelector(".gallery-next");
+  const eventVideo = overlay.querySelector(".riserep-event-video");
   const close = () => {
     overlay.classList.remove("is-open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("event-overlay-open");
+    if (eventVideo) {
+      eventVideo.pause();
+      eventVideo.currentTime = 0;
+      eventVideo.muted = false;
+    }
     returnFocus?.focus();
   };
   const open = () => {
@@ -102,6 +108,12 @@ if (isHomePage) {
     overlay.classList.add("is-open");
     overlay.setAttribute("aria-hidden", "false");
     document.body.classList.add("event-overlay-open");
+    if (eventVideo) {
+      eventVideo.muted = false;
+      eventVideo.currentTime = 0;
+      const playback = eventVideo.play();
+      if (playback && typeof playback.catch === "function") playback.catch(() => {});
+    }
     overlay.querySelector(".event-overlay-close")?.focus();
   };
   opener.addEventListener("click", open);
